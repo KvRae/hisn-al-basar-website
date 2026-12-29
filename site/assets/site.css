@@ -97,6 +97,10 @@ footer p { font-size: .9375rem; max-width: 44rem; }
   .three, .also { grid-template-columns: 1fr; }
   .three svg { max-width: 16rem; }
 }
+@media (min-width: 34rem) and (max-width: 52rem) {
+  .three > div { display: grid; grid-template-columns: 14rem 1fr; grid-template-rows: auto 1fr; column-gap: 2rem; }
+  .three svg { grid-row: span 2; margin-bottom: 0; }
+}
 .icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* How it works: these happen in this order */
