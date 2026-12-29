@@ -3,16 +3,28 @@
 @font-face { font-family: "Readex Pro"; src: url(fonts/readex-pro-semibold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Amiri Quran"; src: url(fonts/amiri-quran.woff2) format("woff2"); font-display: swap; }
 
+/* Day and night go with the device. The lantern at the top of each page swaps them. */
 :root {
-  color-scheme: light dark;
   --deep: #0f2e33; --deep-light: #1c4a50; --on-deep: #d6e5e6; --dawn: #ffb48f;
-  --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
-  --link: #0e6469; --pale: #e3f0f0; --warm: #a2361a;
+}
+:root {
+    color-scheme: light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
+    --link: #0e6469; --pale: #e3f0f0; --warm: #a2361a; --dot: #d9653a; --pattern: #8fb5b6; --sky: #f7a58a; --low: #ffd7a6; --verse: #10262a;
+}
+@media (prefers-color-scheme: light) {
+  :root:has(.lamp :checked) {
+    color-scheme: dark; --night: 1; --ground: #0b1f23; --raised: #15353a; --ink: #e6f0f0; --muted: #a9c0c3; --line: #2e5056;
+    --link: #8ad3d6; --pale: #1c4a50; --warm: #ffb4a0; --dot: #ffb48f; --pattern: #2f5e64; --sky: #0f2e33; --low: #1c4a50; --verse: #fff3dc;
+  }
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ground: #0b1f23; --raised: #15353a; --ink: #e6f0f0; --muted: #a9c0c3; --line: #2e5056;
-    --link: #8ad3d6; --pale: #1c4a50; --warm: #ffb4a0;
+    color-scheme: dark; --night: 1; --ground: #0b1f23; --raised: #15353a; --ink: #e6f0f0; --muted: #a9c0c3; --line: #2e5056;
+    --link: #8ad3d6; --pale: #1c4a50; --warm: #ffb4a0; --dot: #ffb48f; --pattern: #2f5e64; --sky: #0f2e33; --low: #1c4a50; --verse: #fff3dc;
+  }
+  :root:has(.lamp :checked) {
+    color-scheme: light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
+    --link: #0e6469; --pale: #e3f0f0; --warm: #a2361a; --dot: #d9653a; --pattern: #8fb5b6; --sky: #f7a58a; --low: #ffd7a6; --verse: #10262a;
   }
 }
 
@@ -193,12 +205,10 @@ td { color: var(--muted); width: 33%; }
 @media (max-width: 34rem) { .toc { columns: 1; } }
 
 @media (forced-colors: active) { .button, .steps li::before { border: 1px solid; } }
-@media print { .top nav, .tongue, footer, .skip, .toc { display: none; } .deep { background: none; color: #000; } .page p { color: #000; } }
+@media print { .top nav, .tongue, .lamp, footer, .skip, .toc { display: none; } .deep { background: none; color: #000; } .page p { color: #000; } }
 
 /* Calligraphy: drawn by tools/letters.py. The words themselves are in .said, for whoever can't see the drawing. */
 .said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:root { --dot: #d9653a; }
-@media (prefers-color-scheme: dark) { :root { --dot: var(--dawn); } }
 .deep, footer { --dot: var(--dawn); }
 .drawn { position: relative; display: flex; flex-wrap: wrap; gap: .1em .3em; }
 .word { flex: none; overflow: visible; max-width: none; }
@@ -218,6 +228,7 @@ h2.drawn { font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem); }
 /* A day in the desert, drawn by tools/desert.py. As it stands here it is morning; motion.css lets the day pass. */
 .land :is(.noon, .sunset, .stars, .evening, .glow) { opacity: 0; }
 .land .sun { transform: translateY(90px); }
+.land .night { opacity: var(--night); }
 .caravan > g { offset-path: path("M-200 740C100 690 330 690 560 716C760 739 880 780 1080 780"); offset-distance: calc(66% - var(--o)); }
 .caravan > g:nth-child(1) { --o: 0%; } .caravan > g:nth-child(2) { --o: 7.4%; } .caravan > g:nth-child(3) { --o: 16.4%; }
 .caravan > g:nth-child(4) { --o: 25.4%; } .caravan > g:nth-child(5) { --o: 31.5%; }
@@ -250,7 +261,7 @@ h2.drawn { font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem); }
   .actions { margin-top: .9rem; gap: .5rem 1.1rem; }
   .hero .button { min-height: 48px; padding-inline: 1.1rem; }
 }
-.inside { padding: 4rem 1.25rem; text-align: center; color: #10262a; background: linear-gradient(#f7a58a, #ffd7a6); }
+.inside { padding: 4rem 1.25rem; text-align: center; color: var(--verse); background: linear-gradient(var(--sky), var(--low)); }
 .inside blockquote { margin: 0 auto; max-width: 52rem; font: 400 clamp(1.5rem, 1rem + 2.3vw, 2.9rem)/2.45 "Amiri Quran", serif; text-wrap: balance; }
 .inside cite { font-style: normal; font-weight: 600; }
 
@@ -276,8 +287,7 @@ footer .name { width: 9rem; margin-bottom: 1.5rem; }
 
 /* Andalusian patterns on the light parts, drawn by tools/patterns.py: clear at the sides, where the page is wider
    than its words, and faint behind these. */
-:root { --pattern: #8fb5b6; --sides: linear-gradient(90deg, #000d calc(50% - 46rem), #0002 calc(50% - 35rem), #0002 calc(50% + 35rem), #000d calc(50% + 46rem)); }
-@media (prefers-color-scheme: dark) { :root { --pattern: #2f5e64; } }
+:root { --sides: linear-gradient(90deg, #000d calc(50% - 46rem), #0002 calc(50% - 35rem), #0002 calc(50% + 35rem), #000d calc(50% + 46rem)); }
 .band { position: relative; isolation: isolate; }
 .sebka::before, .birds::before, .tiled::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pattern);
@@ -329,3 +339,20 @@ footer .wrap::after { content: ""; position: absolute; inset: auto 0 0; height: 
   ::-webkit-scrollbar-thumb:hover { background-color: #ffc8ad; }
 }
 @media (forced-colors: active) { html, a, a * { cursor: auto; } }
+
+/* The lantern that swaps day and night. It hangs from the top of the page and burns by night. */
+.lamp { position: relative; width: 48px; height: 48px; cursor: pointer; }
+.lamp input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: inherit; }
+.lamp svg { position: absolute; bottom: -14px; left: 50%; width: 48px; height: 96px; margin-left: -24px; overflow: visible; pointer-events: none; transform-origin: 50% 0; }
+.lamp .lit { opacity: var(--night); }
+.lamp :focus-visible + svg { outline: 3px solid var(--dawn); outline-offset: 2px; border-radius: 10px; }
+@media (forced-colors: active) { .lamp svg { forced-color-adjust: none; } }
+/* On phones the name, the lantern and the other language share one row. */
+@media (max-width: 46rem) {
+  .top { column-gap: .4rem; }
+  .top .lamp { width: 44px; }
+  .top .brand { font-size: clamp(1rem, 5vw, 1.25rem); }
+  [lang=ar] .top .brand { font-size: clamp(1.5rem, 7.5vw, 2rem); }
+}
+@media (min-width: 46.01rem) and (max-width: 56rem) { .top { column-gap: .75rem; } .top nav { column-gap: 1rem; } }
+@media (max-width: 22.4rem) { [lang=en] .top .mark { display: none; } }

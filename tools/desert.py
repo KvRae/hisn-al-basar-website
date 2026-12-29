@@ -103,12 +103,13 @@ def land():
         + palm(903, 797, 118, -16, 50) + palm(1012, 790, 150, 18, 58) + palm(1040, 794, 104, 26, 46) + tent(1150, 792, 1)
         + f'<g fill="{PALM}"><path d="M880 803q-4 -16 -12 -20q12 2 15 12q2 -14 10 -18q-4 12 -3 20q6 -8 13 -9q-8 6 -10 15z"/><path d="M1052 806q-4 -16 -12 -20q12 2 15 12q2 -14 10 -18q-4 12 -3 20q6 -8 13 -9q-8 6 -10 15z"/></g>')
     return f'''<svg class="land" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>{sky("sky", (0, "#f7a58a"), (.92, "#ffd7a6"))}{sky("noon", (0, "#b4dad3"), (.9, "#fff3dc"))}{sky("sunset", (0, "#d97a63"), (.55, "#fb9f6d"), (.9, "#ffd48f"))}<radialGradient id="fire"><stop stop-color="#ffd48f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb48f" stop-opacity="0"/></radialGradient></defs>
+        <defs>{sky("sky", (0, "#f7a58a"), (.92, "#ffd7a6"))}{sky("noon", (0, "#b4dad3"), (.9, "#fff3dc"))}{sky("sunset", (0, "#d97a63"), (.55, "#fb9f6d"), (.9, "#ffd48f"))}{sky("dark", (0, "#0f2e33"), (.5, "#1c4a50"), (.75, "#4f525b"), (.97, "#c9806f"))}<radialGradient id="fire"><stop stop-color="#ffd48f" stop-opacity=".9"/><stop offset="1" stop-color="#ffb48f" stop-opacity="0"/></radialGradient></defs>
         <path fill="url(#sky)" d="{everywhere}"/><path class="noon" fill="url(#noon)" d="{everywhere}"/><path class="sunset" fill="url(#sunset)" d="{everywhere}"/>
         <!-- Nothing may ever lie over the verse, which stands between 130 and 460. Only the sun passes behind it. -->
         <g class="stars" fill="{CREAM}"><path d="{star(9, 590, 102)}{star(6, 700, 72)}{star(5, 830, 108)}{star(7, 920, 74)}{star(8, 250, 230)}{star(6, 1330, 200)}{star(5, 180, 110)}{star(7, 1430, 90)}"/><path d="M1008 66a25 25 0 1 0 16 38a20.500 20.500 0 1 1 -16 -38z"/></g>
         <g class="sun"><circle fill="#fff3dc" fill-opacity=".28" cx="800" cy="500" r="150"/><circle class="disc" fill="#fff3dc" cx="800" cy="500" r="100"/></g>
         <g class="birds" fill="{DARK}">{birds}</g>
+        <g class="night"><path fill="url(#dark)" d="{everywhere}"/><g fill="{CREAM}"><path d="{star(9, 590, 102)}{star(6, 700, 72)}{star(5, 830, 108)}{star(7, 920, 74)}{star(8, 250, 230)}{star(6, 1330, 200)}{star(5, 180, 110)}{star(7, 1430, 90)}"/><path d="M1008 66a25 25 0 1 0 16 38a20.500 20.500 0 1 1 -16 -38z"/></g></g>
         <path class="far" fill="#e98d74" d="M-3000 690H-100C160 560 420 600 700 680S1240 760 1700 610H4600V4000H-3000z"/>
         <g class="mid"><path fill="#d27a68" d="{RIDGE.replace("M", "M-3000 740H", 1).replace("H-200 740", "H-200")}C1300 780 1500 700 1900 720H4600V4000H-3000z"/>
           <g class="caravan">{caravan}</g>{oasis}</g>
@@ -116,6 +117,7 @@ def land():
         <path class="near" fill="#ffd9b0" d="M560 1400C590 1150 625 1070 640 1010C660 930 850 930 830 870C815 830 760 840 785 792C792 832 925 822 935 890C942 945 820 950 810 1010C815 1070 850 1150 900 1400z"/></g>
         <path class="evening" fill="#5b2348" d="M-3000 690H-100C160 560 420 600 700 680S1240 760 1700 610H4600V4000H-3000z"/>
         <circle class="glow" fill="url(#fire)" cx="1155" cy="778" r="70"/>
+        <g class="night"><path class="far" fill="#1d1630" fill-opacity=".62" d="M-3000 690H-100C160 560 420 600 700 680S1240 760 1700 610H4600V4000H-3000z"/><circle fill="url(#fire)" cx="1155" cy="778" r="70"/></g>
       </svg>'''
 
 
