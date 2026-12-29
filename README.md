@@ -1,0 +1,70 @@
+# Hisn website
+
+The website of Hisn (حصن), an Android app that covers inappropriate images, blurs pictures of people and
+blocks inappropriate sites. It has the home page, the privacy policy, help, and credits, in Arabic and English.
+
+It is plain HTML and CSS: no framework, no build step, no scripts, no cookies, and nothing from other sites.
+
+## Layout
+
+```text
+site/                    What goes online, exactly as it is here
+  index.html             Home, in Arabic. English is in en/
+  privacy/ help/ credits/
+  404.html               The only page with addresses that start with /hisn-website/
+  assets/                Style, fonts with their licences, pictures
+tools/check.py           Checks links, languages and the rules above
+.github/workflows/       Checks every change, and puts main online
+```
+
+## Look at it
+
+Serve it under the same path as online, or the 404 page can't find its style:
+
+```sh
+mkdir -p /tmp/www && ln -sfn "$PWD/site" /tmp/www/hisn-website
+python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/www
+```
+
+Then open <http://localhost:8000/hisn-website/>.
+
+## Change it
+
+- Every page exists twice, in Arabic and English. Change both.
+- The header and footer are repeated in every page.
+- Run `python3 tools/check.py` before you commit. The workflow also runs the HTML checker of the W3C.
+- **Never retype or change the verse** on the home pages. It is copied byte for byte from the app.
+- Use gentle words: a child may read this.
+
+### When a version is out
+
+In `site/index.html` and `site/en/index.html`, look for `DOWNLOADS`. Remove the "soon" line of that version, take the
+link below it out of its comment, put in the address, and correct the sentence above. The check fails if the two
+pages have different links.
+
+The app's repository is private, so visitors can't open its releases. The install file needs a public place first.
+
+### When the app changes
+
+The privacy policy describes what the code does. If the app gets a new permission, stores something new or sends
+anything, change `site/privacy/` and `site/en/privacy/`, and their date, before the new version is published.
+
+## Put it online
+
+In the repository's settings, under Pages, choose "GitHub Actions" as the source. After that, every push to `main` is
+checked and then deployed.
+
+The address `https://kvrae.github.io/hisn-website/` is written in the head of each page, `sitemap.xml` and
+`tools/check.py`. To move the site, replace it everywhere:
+
+```sh
+grep -rlF 'https://kvrae.github.io/hisn-website/' site tools | xargs sed -i 's|https://kvrae.github.io/hisn-website/|https://NEW.ADDRESS/|g'
+```
+
+`404.html` also has `/hisn-website/` in its links. Search engines read `robots.txt` only at the top of a domain, so ours
+has no effect as long as the site is in a folder. `sitemap.xml` can be given to them directly.
+
+## Licences
+
+No licence has been chosen for this website yet. The fonts Readex Pro and Amiri Quran are under the SIL Open Font
+License 1.1; the texts are beside them in `site/assets/fonts/`.
