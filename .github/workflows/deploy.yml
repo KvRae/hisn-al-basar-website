@@ -1,0 +1,56 @@
+name: Check and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Links, languages and privacy rules
+        run: python3 tools/check.py
+
+      # The checker of the W3C. It runs here and sends nothing away. Warnings are shown, errors stop the deployment.
+      - name: HTML, CSS and SVG
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.11.28
+          vnu="$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
+          java -jar "$vnu" --skip-non-html site
+          java -jar "$vnu" --skip-non-css site
+          java -jar "$vnu" --skip-non-svg site
+
+      - name: Keep the site for the deployment
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    # One at a time, and never stopped halfway.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
