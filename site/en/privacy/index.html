@@ -121,10 +121,10 @@
   <div><dt>Notifications <code dir="ltr">POST_NOTIFICATIONS</code></dt><dd>Warnings that protection has stopped, reminders during a break, and the notices Android requires while site blocking or screen capture runs. Android 13 and newer asks you first. They are made on the phone; there are no push messages.</dd></div>
   <div><dt>Run at start <code dir="ltr">RECEIVE_BOOT_COMPLETED</code></dt><dd>Bringing protection and its warnings back after a restart.</dd></div>
   <div><dt>Keep running <code dir="ltr">FOREGROUND_SERVICE</code></dt><dd>Site blocking and screen capture run with a visible notification.</dd></div>
-  <div><dt>Keep running: VPN <code dir="ltr">FOREGROUND_SERVICE_SYSTEM_EXEMPTED</code></dt><dd>The kind of service Android sets aside for an active VPN.</dd></div>
-  <div><dt>Keep running: screen capture <code dir="ltr">FOREGROUND_SERVICE_MEDIA_PROJECTION</code></dt><dd>Only used on Android 7 to 10, where Android asks you to allow screen capture after every restart.</dd></div>
+  <div><dt>Keep running: VPN <code dir="ltr">FOREGROUND_<wbr>SERVICE_<wbr>SYSTEM_<wbr>EXEMPTED</code></dt><dd>The kind of service Android sets aside for an active VPN.</dd></div>
+  <div><dt>Keep running: screen capture <code dir="ltr">FOREGROUND_<wbr>SERVICE_<wbr>MEDIA_<wbr>PROJECTION</code></dt><dd>Only used on Android 7 to 10, where Android asks you to allow screen capture after every restart.</dd></div>
   <div><dt>Ask to uninstall <code dir="ltr">REQUEST_DELETE_PACKAGES</code></dt><dd>The button in Hisn that opens Android’s own question about uninstalling Hisn.</dd></div>
-  <div><dt>Internal signal <code dir="ltr">DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></dt><dd>Added by an Android library to protect the app from signals of other apps. It gives access to nothing.</dd></div>
+  <div><dt>Internal signal <code dir="ltr">DYNAMIC_<wbr>RECEIVER_<wbr>NOT_<wbr>EXPORTED_<wbr>PERMISSION</code></dt><dd>Added by an Android library to protect the app from signals of other apps. It gives access to nothing.</dd></div>
   <div><dt>Device admin, direct version only <code dir="ltr">BIND_DEVICE_ADMIN</code></dt><dd>The optional <a href="#direct">strong lock</a>. The store version doesn’t contain it.</dd></div>
 </dl><p>Hisn doesn’t ask for your contacts, location, camera, microphone, calls, messages or files.</p>
 <h2 id="direct">The strong lock in the direct version</h2>

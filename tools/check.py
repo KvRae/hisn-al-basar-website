@@ -20,7 +20,7 @@ SITE = Path(__file__).resolve().parent.parent / "site"
 RELEASE = "https://github.com/KvRae/hisn-website/releases/latest"
 PLACEHOLDERS = ("APPGALLERY_LINK",)
 LOADING_RELS = {"stylesheet", "icon", "preload", "apple-touch-icon"}
-VOID = {"meta", "link", "br", "img", "hr", "input"}
+VOID = {"meta", "link", "br", "img", "hr", "input", "wbr"}
 problems = []
 
 
