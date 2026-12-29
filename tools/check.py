@@ -15,9 +15,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-BASE = "https://kvrae.tech/hisn-website/"
+BASE = "https://kvrae.tech/hisn-al-basar-website/"
 SITE = Path(__file__).resolve().parent.parent / "site"
-RELEASE = "https://github.com/KvRae/hisn-website/releases/latest"
+RELEASE = "https://github.com/KvRae/hisn-al-basar-website/releases/latest"
 PLACEHOLDERS = ("APPGALLERY_LINK", "GOOGLE_PLAY_LINK")
 LOADING_RELS = {"stylesheet", "icon", "preload", "apple-touch-icon"}
 VOID = {"meta", "link", "br", "img", "hr", "input", "wbr"}

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kvrae.tech/hisn-website/sitemap.xml
+Sitemap: https://kvrae.tech/hisn-al-basar-website/sitemap.xml

@@ -11,7 +11,7 @@ It is plain HTML and CSS: no framework, no build step, no scripts, no cookies, a
 site/                    What goes online, exactly as it is here
   index.html             Home, in Arabic. English is in en/
   privacy/ help/ credits/
-  404.html               The only page with addresses that start with /hisn-website/
+  404.html               The only page with addresses that start with /hisn-al-basar-website/
   assets/                Style, fonts with their licences, pictures
 tools/check.py           Checks links, languages and the rules above
 .github/workflows/       Checks every change, and puts main online
@@ -22,11 +22,11 @@ tools/check.py           Checks links, languages and the rules above
 Serve it under the same path as online, or the 404 page can't find its style:
 
 ```sh
-mkdir -p /tmp/www && ln -sfn "$PWD/site" /tmp/www/hisn-website
+mkdir -p /tmp/www && ln -sfn "$PWD/site" /tmp/www/hisn-al-basar-website
 python3 -m http.server 8000 --bind 127.0.0.1 --directory /tmp/www
 ```
 
-Then open <http://localhost:8000/hisn-website/>.
+Then open <http://localhost:8000/hisn-al-basar-website/>.
 
 ## Change it
 
@@ -40,7 +40,7 @@ Then open <http://localhost:8000/hisn-website/>.
 
 The app's repository is private, so visitors can't open its releases. The install file of the direct version is
 therefore published as a release of **this** repository, which is public. The site links to
-<https://github.com/KvRae/hisn-website/releases/latest>, which always leads to the newest one.
+<https://github.com/KvRae/hisn-al-basar-website/releases/latest>, which always leads to the newest one.
 
 The first time:
 
@@ -51,7 +51,7 @@ The first time:
    line with `class="soon"` and take the link below it out of its comment. It then reads:
 
    ```html
-   <a class="button" href="https://github.com/KvRae/hisn-website/releases/latest">Download the install file</a>
+   <a class="button" href="https://github.com/KvRae/hisn-al-basar-website/releases/latest">Download the install file</a>
    ```
 
 4. Replace the paragraph above it with the one that is ready in the `DOWNLOADS` comment.
@@ -71,7 +71,7 @@ anything, change `site/privacy/` and `site/en/privacy/`, and their date, before 
 In the repository's settings, under Pages, choose "GitHub Actions" as the source. After that, every push to `main` is
 checked and then deployed.
 
-The site is at **<https://kvrae.tech/hisn-website/>**. It needs no domain setting of its own: the domain belongs to the
+The site is at **<https://kvrae.tech/hisn-al-basar-website/>**. It needs no domain setting of its own: the domain belongs to the
 owner's main GitHub Pages site, and GitHub serves the other sites of the same owner in folders of it. The addresses at
 `github.io` only lead there. Two things to look after:
 
@@ -84,10 +84,10 @@ The address is written in the head of each page, `sitemap.xml`, `robots.txt` and
 replace it everywhere:
 
 ```sh
-grep -rlF 'https://kvrae.tech/hisn-website/' site tools | xargs sed -i 's|https://kvrae.tech/hisn-website/|https://NEW.ADDRESS/|g'
+grep -rlF 'https://kvrae.tech/hisn-al-basar-website/' site tools | xargs sed -i 's|https://kvrae.tech/hisn-al-basar-website/|https://NEW.ADDRESS/|g'
 ```
 
-`404.html` also has `/hisn-website/` in its links. Search engines read `robots.txt` only at the top of a domain, so ours
+`404.html` also has `/hisn-al-basar-website/` in its links. Search engines read `robots.txt` only at the top of a domain, so ours
 has no effect as long as the site is in a folder. `sitemap.xml` can be given to them directly.
 
 ## Licences
