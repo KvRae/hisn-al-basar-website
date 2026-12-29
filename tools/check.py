@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
-BASE = "https://kvrae.github.io/hisn-website/"
+BASE = "https://kvrae.tech/hisn-website/"
 SITE = Path(__file__).resolve().parent.parent / "site"
 PLACEHOLDERS = ("APPGALLERY_LINK", "DIRECT_LINK")
 LOADING_RELS = {"stylesheet", "icon", "preload", "apple-touch-icon"}

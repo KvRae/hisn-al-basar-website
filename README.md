@@ -54,11 +54,20 @@ anything, change `site/privacy/` and `site/en/privacy/`, and their date, before 
 In the repository's settings, under Pages, choose "GitHub Actions" as the source. After that, every push to `main` is
 checked and then deployed.
 
-The address `https://kvrae.github.io/hisn-website/` is written in the head of each page, `sitemap.xml` and
-`tools/check.py`. To move the site, replace it everywhere:
+The site is at **<https://kvrae.tech/hisn-website/>**. It needs no domain setting of its own: the domain belongs to the
+owner's main GitHub Pages site, and GitHub serves the other sites of the same owner in folders of it. The addresses at
+`github.io` only lead there. Two things to look after:
+
+- **Turn on "Enforce HTTPS"** under Pages in the repository of the main site, the one with the domain. Until then the
+  pages also open without encryption, and `github.io` sends people to that version.
+- The app and the store answers link to the privacy policy at this address. If the domain is given up or moved,
+  they have to change too.
+
+The address is written in the head of each page, `sitemap.xml`, `robots.txt` and `tools/check.py`. To move the site,
+replace it everywhere:
 
 ```sh
-grep -rlF 'https://kvrae.github.io/hisn-website/' site tools | xargs sed -i 's|https://kvrae.github.io/hisn-website/|https://NEW.ADDRESS/|g'
+grep -rlF 'https://kvrae.tech/hisn-website/' site tools | xargs sed -i 's|https://kvrae.tech/hisn-website/|https://NEW.ADDRESS/|g'
 ```
 
 `404.html` also has `/hisn-website/` in its links. Search engines read `robots.txt` only at the top of a domain, so ours
