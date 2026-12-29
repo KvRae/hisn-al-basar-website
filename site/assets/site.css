@@ -127,6 +127,12 @@ footer p { font-size: .9375rem; max-width: 44rem; }
 .facts dt { font-weight: 600; overflow-wrap: anywhere; }
 .facts dd { color: var(--muted); }
 .facts code { font: 400 .875rem/1.5 ui-monospace, monospace; display: block; color: var(--muted); }
+/* Licence and owner, in English: a line of their own, so that they never mix with Arabic. */
+.rights { display: block; font-size: .9375rem; }
+[dir=rtl] .rights { text-align: right; }
+.facts dd bdi { white-space: normal; }
+.facts dd ul { padding-inline-start: 1.25rem; margin-block: .5rem .75rem; }
+.facts dd li + li { margin-top: .5rem; }
 @media (max-width: 40rem) { .facts > div { grid-template-columns: 1fr; } }
 .split { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 4rem; }
 @media (max-width: 52rem) { .split { grid-template-columns: 1fr; } }
