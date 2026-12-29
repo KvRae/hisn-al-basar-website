@@ -29,10 +29,6 @@
 
 @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
 @media (prefers-reduced-motion: no-preference) {
-  /* A thread of ink along the top shows how far one has read. */
-  body::before { content: ""; position: fixed; z-index: 5; inset: 0 0 auto; height: 3px; background: var(--dawn); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
-  [dir=rtl] body::before { transform-origin: right; }
-
   /* Titles are written as they come up */
   h2.drawn { view-timeline: --title; }
   h2 .pen, h2 .ink, h2 .dot { animation: pen linear both; animation-timeline: --title; animation-range: entry calc(var(--n, 0) * 18%) cover calc(24% + var(--n, 0) * 2%); }
@@ -99,7 +95,6 @@
 }
 }
 
-@keyframes read { from { transform: scaleX(0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 @keyframes near { from { opacity: 0; transform: translateY(4rem) scale(.86); } }
 @keyframes cover { from { transform: translateY(-224px); } }
