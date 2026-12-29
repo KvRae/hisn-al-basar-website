@@ -92,11 +92,29 @@ def privacy():
            f'<g fill="{CLOTH}"><circle cx="162" cy="275" r="3.500"/><circle cx="174" cy="275" r="3.500"/><circle cx="186" cy="275" r="3.500"/><circle cx="198" cy="275" r="3.500"/></g>')
 
 
+def castle():
+    """A castle on its hill, seen from the front. Its gate stands on 0 0."""
+    def tower(x, top, w, colour, teeth):
+        rim, n = 2.5, 2 * teeth - 1
+        tooth = (w + 2 * rim) / n
+        crown = "".join(f"M{x - rim + i * tooth:.1f} {top + 1}v-6h{tooth:.1f}v6z" for i in range(0, n, 2))
+        return f'<path fill="{colour}" d="M{x} 24V{top + 5}H{x + w}V24zM{x - rim} {top}h{w + 2 * rim}v6h-{w + 2 * rim}z{crown}"/>'
+
+    def flag(x, top):
+        return f'<path stroke="{DARK}" stroke-width="1.6" d="M{x} {top}v-20"/><path fill="#a2482f" d="M{x} {top - 20}q7 -4 15 1q-6 2 -6 5q-5 -1 -9 2z"/>'
+    back, front = "#6d3540", DARK
+    lights = "".join(f'<path d="M{x} {y}v-5a2.5 3 0 0 1 5 0v5z"/>' for x, y in (
+        (-2.5, -66), (-10.5, -50), (5.5, -50), (-49.5, -36), (44.5, -36), (-49.5, -18), (44.5, -18), (-28.5, -40), (23.5, -40)))
+    return (flag(0, -90) + flag(-47, -56) + flag(47, -56) + tower(-17, -84, 34, back, 4) + tower(-33, -56, 14, back, 2) + tower(19, -56, 14, back, 2)
+            + tower(-40, -26, 80, front, 9) + tower(-57, -50, 20, front, 3) + tower(37, -50, 20, front, 3) + tower(-13, -34, 26, front, 3)
+            + f'<g fill="#ffd48f">{lights}<path d="M-7 4v-14a7 9 0 0 1 14 0v14z"/></g><path fill="none" stroke="{front}" stroke-width="1.2" d="M-2.500 4V-18M2.500 4V-18M-7 -8H7M-7 -2H7"/>')
+
+
 def journey():
-    fort = (f'<g transform="translate(240 196) scale(.480)"><path fill="{DARK}" d="{WALLS}"/><path fill="#ffd48f" d="{GATE}"/></g>')
-    framed("journey", f'<path fill="url(#s)" d="M0 0h360v380H0z"/><circle fill="{CREAM}" fill-opacity=".35" cx="132" cy="150" r="62"/><circle fill="{CREAM}" cx="132" cy="150" r="42"/>'
-           f'{fort}<path fill="#e98d74" d="M0 232C80 190 150 222 220 224S320 206 360 200V380H0z"/><path fill="#d27a68" d="M0 262C90 226 170 268 240 262S330 236 360 240V380H0z"/>'
-           f'<path fill="#ffd9b0" d="M120 380C150 340 240 336 226 306C216 290 178 292 232 262C214 290 262 288 262 312C262 342 214 346 214 380z"/><path fill="#b8655f" d="M0 330C60 300 120 330 150 380H0z"/>'
+    fort = f'<g transform="translate(234 232) scale(1.08)">{castle()}</g>'
+    framed("journey", f'<path fill="url(#s)" d="M0 0h360v380H0z"/><circle fill="{CREAM}" fill-opacity=".35" cx="124" cy="138" r="58"/><circle fill="{CREAM}" cx="124" cy="138" r="39"/>'
+           f'{fort}<path fill="#e98d74" d="M0 246C70 226 130 238 180 234S300 232 360 240V380H0z"/><path fill="#d27a68" d="M0 262C90 226 170 268 240 262S330 236 360 240V380H0z"/>'
+           f'<path fill="#ffd9b0" d="M120 380C150 340 240 336 226 306C216 290 184 288 214 266C226 256 230 248 227 235H241C245 250 238 260 232 270C226 284 262 290 262 312C262 342 214 346 214 380z"/><path fill="#b8655f" d="M0 330C60 300 120 330 150 380H0z"/>'
            + palm(76, 322, 92, -8, 38) + palm(100, 326, 66, 14, 30) + f'<g transform="translate(182 352) scale(1.450)">{walker("#0e6469")}</g>')
 
 
