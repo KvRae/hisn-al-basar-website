@@ -38,11 +38,28 @@ Then open <http://localhost:8000/hisn-website/>.
 
 ### When a version is out
 
-In `site/index.html` and `site/en/index.html`, look for `DOWNLOADS`. Remove the "soon" line of that version, take the
-link below it out of its comment, put in the address, and correct the sentence above. The check fails if the two
-pages have different links.
+The app's repository is private, so visitors can't open its releases. The install file of the direct version is
+therefore published as a release of **this** repository, which is public. The site links to
+<https://github.com/KvRae/hisn-website/releases/latest>, which always leads to the newest one.
 
-The app's repository is private, so visitors can't open its releases. The install file needs a public place first.
+The first time:
+
+1. Publish the release, with the signed APK of the **direct** build. It must not be a draft or a "pre-release",
+   because the link skips those.
+2. Open the address above without being signed in. Go on only if it shows the release and the APK.
+3. In `site/index.html` **and** `site/en/index.html`, look for `DOWNLOADS`. Under "Install file from GitHub", delete the
+   line with `class="soon"` and take the link below it out of its comment. It then reads:
+
+   ```html
+   <a class="button" href="https://github.com/KvRae/hisn-website/releases/latest">Download the install file</a>
+   ```
+
+4. Replace the paragraph above it with the one that is ready in the `DOWNLOADS` comment.
+5. At the top of both pages, the button says "When can I get it?" («متى يتوفر؟»). Change it to "Download" («تنزيل»).
+6. Run `python3 tools/check.py`. It fails if the two pages have different links.
+
+Later releases need no change here. The link to AppGallery works the same way: put its address in place of
+`APPGALLERY_LINK` once the store shows the app.
 
 ### When the app changes
 

@@ -5,7 +5,8 @@
 - nothing is loaded from another site, and there are no scripts
 - each page has a title, a description, one h1, headings in order, and a twin in the other language
 - canonical, hreflang and sitemap addresses match the pages
-- both home pages have the same download links
+- both home pages have the same download links, and the address of the release is ready in them
+- Arabic sentences use Arabic commas, semicolons and question marks. English inside them has dir="ltr"
 - the verse on the home pages is the same, sign by sign
 """
 import re
@@ -16,8 +17,10 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 BASE = "https://kvrae.tech/hisn-website/"
 SITE = Path(__file__).resolve().parent.parent / "site"
-PLACEHOLDERS = ("APPGALLERY_LINK", "DIRECT_LINK")
+RELEASE = "https://github.com/KvRae/hisn-website/releases/latest"
+PLACEHOLDERS = ("APPGALLERY_LINK",)
 LOADING_RELS = {"stylesheet", "icon", "preload", "apple-touch-icon"}
+VOID = {"meta", "link", "br", "img", "hr", "input"}
 problems = []
 
 
@@ -30,6 +33,7 @@ class Page(HTMLParser):
         self.meta, self.alternates, self.canonical = {}, {}, None
         self.lang = self.dir = None
         self.title, self.verse, self._inside = "", "", None
+        self._open, self._ltr = [], None
         self.text = file.read_text(encoding="utf-8")
         self.feed(self.text)
 
@@ -38,6 +42,10 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         a = dict(attributes)
+        if tag not in VOID:
+            self._open.append(tag)
+            if self._ltr is None and a.get("dir") == "ltr":
+                self._ltr = len(self._open)
         if "id" in a:
             if a["id"] in self.ids:
                 self.error(f"id {a['id']} is used twice")
@@ -70,10 +78,16 @@ class Page(HTMLParser):
             self._inside = tag
 
     def handle_endtag(self, tag):
+        while tag in self._open and self._open.pop() != tag:
+            pass
+        if self._ltr is not None and len(self._open) < self._ltr:
+            self._ltr = None
         if tag == self._inside:
             self._inside = None
 
     def handle_data(self, data):
+        if self.lang == "ar" and self._ltr is None and (wrong := re.search("[,;?]", data)):
+            self.error(f"{wrong[0]} isn't Arabic punctuation, in “{data.strip()[:60]}”")
         if self._inside == "title":
             self.title += data
         elif self._inside == "blockquote":
@@ -157,6 +171,8 @@ def main():
         part = re.search(r"<!-- DOWNLOADS.*?-->(.*?)<!-- END DOWNLOADS -->", page.text, re.S)
         live = re.sub(r"<!--.*?-->", "", part[1], flags=re.S) if part else None
         downloads.append(live and re.findall(r'href="([^"]+)"', live))
+        if not part or RELEASE not in part[1]:
+            page.error("the download part doesn't have the address of the release")
     if None in downloads or downloads[0] != downloads[1]:
         problems.append("the download links differ between the two home pages, or their marks are gone")
 
