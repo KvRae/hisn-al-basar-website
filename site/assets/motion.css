@@ -60,7 +60,7 @@
 
 @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
   /* Through the gate: the doors open, one walks through, and the morning is there. */
-  .gate { height: 340vh; height: 340svh; view-timeline: --gate; }
+  .gate { height: 520vh; height: 520svh; view-timeline: --gate; }
   .gate .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; overflow: hidden; }
   .first, .inside { grid-area: 1 / 1; min-height: 0; }
   .first { position: static; overflow: visible; }
@@ -68,19 +68,35 @@
   .inside { position: relative; z-index: 1; background: none; padding-top: 12vh; }
   .wall { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .front { z-index: 3; }
-  .gate :is(.front, .arch, .land, .door, .dusk, .sun, .far, .near, .written, cite) { animation: leave linear both; animation-timeline: --gate; animation-range: contain 5% contain 24%; }
+  .gate :is(.front, .arch, .land, .door, .dusk, .written, cite) { animation: leave linear both; animation-timeline: --gate; animation-range: contain 3% contain 15%; }
   .gate .front:focus-within { animation: none; }
   /* It hardly moves, but makes the browser draw the arch afresh at every size, so that it stays sharp. */
   .gate .tiles { animation: breathe linear both; animation-timeline: --gate; }
-  .gate .door { animation-name: door; animation-timing-function: ease-in-out; animation-range: contain 2% contain 34%; }
-  .gate .dusk { animation-name: dusk; animation-range: contain 0% contain 36%; }
-  .gate .arch { animation-name: through; animation-timing-function: cubic-bezier(.75, 0, .85, .35); animation-range: contain 14% contain 64%; }
-  .gate .land { animation-name: closer; animation-timing-function: ease-in-out; animation-range: contain 20% contain 66%; }
-  .gate .sun { animation-name: sun; animation-timing-function: ease-out; animation-range: contain 6% contain 80%; }
-  .gate .far { animation-name: far; animation-range: contain 30% contain 100%; }
-  .gate .near { animation-name: near-hill; animation-range: contain 30% contain 100%; }
-  .gate .written { --verse-ink: #10262a; animation-name: write; animation-range: contain 58% contain 86%; }
-  .gate cite { animation-name: appear; animation-range: contain 84% contain 90%; }
+  .gate .door { animation-name: door; animation-timing-function: ease-in-out; animation-range: contain 1% contain 21%; }
+  .gate .dusk { animation-name: dusk; animation-range: contain 0% contain 22%; }
+  .gate .arch { animation-name: through; animation-timing-function: cubic-bezier(.75, 0, .85, .35); animation-range: contain 9% contain 40%; }
+  .gate .land { animation-name: closer; animation-timing-function: ease-in-out; animation-range: contain 12% contain 41%; }
+  .gate .written { --verse-ink: #10262a; animation-name: write; animation-range: contain 40% contain 62%; }
+  .gate .inside cite { animation-name: appear; animation-range: contain 60% contain 65%; }
+
+  /* The day behind the gate: the sun crosses the sky while the caravan crosses the sand. */
+  .land :is(.noon, .sunset, .stars, .evening, .glow, .sun, .disc, .far, .mid, .near, .birds, .leg, .sway, .glint, .water), .caravan > g { animation: noon linear both; animation-timeline: --gate; animation-range: contain 0% contain 100%; }
+  .land .sunset { animation-name: sunset; }
+  .land .stars { animation-name: stars; }
+  .land .evening { animation-name: evening; }
+  .land .glow { animation-name: stars; }
+  .land .sun { animation-name: sun; }
+  .land .disc { animation-name: disc; }
+  .land .far { animation-name: far; }
+  .land .mid { animation-name: mid; }
+  .land .near { animation-name: near-hill; }
+  .land .birds { animation-name: birds; }
+  .land .water { animation-name: water; }
+  .land .caravan > g { animation-name: walk; }
+  .land .leg { animation: step ease-in-out 44 alternate both; animation-timeline: --gate; animation-range: contain 0% contain 96%; transform-box: fill-box; transform-origin: 50% 0; }
+  .land .leg.two { animation-direction: alternate-reverse; }
+  .land .sway { animation: sway ease-in-out 9 alternate both; animation-timeline: --gate; }
+  .land .glint { animation: glint ease-in-out 12 alternate both; animation-timeline: --gate; }
 
   /* Through the stars, to what is seen and where it stays */
   .eye { height: 290vh; height: 290svh; margin-bottom: -60vh; margin-bottom: -60svh; view-timeline: --eye; }
@@ -106,7 +122,22 @@
 @keyframes leave { to { opacity: 0; transform: translateY(-5vh); visibility: hidden; } }
 @keyframes door { from { transform: scaleX(.94); } to { transform: scaleX(0); visibility: hidden; } }
 @keyframes dusk { from { opacity: .55; } to { opacity: 0; visibility: hidden; } }
-@keyframes sun { from { transform: translateY(170px); } }
+@keyframes sun {
+  0% { transform: translate(0, 170px); } 18% { transform: translate(6px, 60px); } 34% { transform: translate(20px, -130px); }
+  50% { transform: translate(0, -250px); } 68% { transform: translate(-60px, -170px); } 84% { transform: translate(-125px, 20px); } to { transform: translate(-165px, 175px); }
+}
+@keyframes disc { 0% { fill: #ffe2b8; } 35%, 60% { fill: #fffaf0; } 82% { fill: #ffd48f; } to { fill: #ff8f63; } }
+@keyframes noon { 0%, 18% { opacity: 0; } 42%, 62% { opacity: 1; } 84%, to { opacity: 0; } }
+@keyframes sunset { 0%, 62% { opacity: 0; } 86%, to { opacity: 1; } }
+@keyframes evening { 0%, 66% { opacity: 0; } to { opacity: .42; } }
+@keyframes stars { 0%, 86% { opacity: 0; } to { opacity: 1; } }
+@keyframes water { 0%, 65% { fill: #8fc7c4; } 90%, to { fill: #ffb48f; } }
+@keyframes birds { from { transform: translate(560px, 560px) scale(.9); } to { transform: translate(1180px, 505px) scale(1.2); } }
+@keyframes walk { from { offset-distance: calc(57% - var(--o)); } 96%, to { offset-distance: calc(82% - var(--o)); } }
+@keyframes step { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes glint { from { opacity: .3; transform: translateX(-6px); } to { opacity: .9; transform: translateX(6px); } }
+@keyframes mid { to { transform: translateY(-8px); } }
 @keyframes far { to { transform: translateY(-26px); } }
 @keyframes near-hill { to { transform: translateY(24px) scale(1.04); } }
 @keyframes through { to { transform: translate(-50%, calc(-50vh + var(--w) * .57)) scale(16); } }

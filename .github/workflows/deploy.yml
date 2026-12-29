@@ -27,8 +27,8 @@ jobs:
           npm install --no-save --no-audit --no-fund --ignore-scripts --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.11.28
           vnu="$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
           java -jar "$vnu" --skip-non-html site
-          # It doesn't know these parts of CSS yet: motion that follows the scrolling, and sharp cursors.
-          new=".*(animation-timeline|animation-range|view-timeline|@view-transition|image-set.*cursor).*"
+          # It doesn't know these parts of CSS yet: motion that follows the scrolling or a path, and sharp cursors.
+          new=".*(animation-timeline|animation-range|view-timeline|@view-transition|offset-path|offset-distance|image-set.*cursor).*"
           java -jar "$vnu" --filterpattern "$new" --skip-non-css site
           java -jar "$vnu" --skip-non-svg site
 

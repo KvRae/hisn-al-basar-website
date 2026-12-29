@@ -185,6 +185,13 @@ h2.drawn { font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem); }
 .brand { position: relative; color: var(--dawn); --dot: #fff3dc; gap: .3em; }
 .name { color: var(--dawn); --dot: #fff3dc; height: auto; overflow: visible; }
 
+/* A day in the desert, drawn by tools/desert.py. As it stands here it is morning; motion.css lets the day pass. */
+.land :is(.noon, .sunset, .stars, .evening, .glow) { opacity: 0; }
+.land .sun { transform: translateY(90px); }
+.caravan > g { offset-path: path("M-200 740C100 690 330 690 560 716C760 739 880 780 1080 780"); offset-distance: calc(66% - var(--o)); }
+.caravan > g:nth-child(1) { --o: 0%; } .caravan > g:nth-child(2) { --o: 7.4%; } .caravan > g:nth-child(3) { --o: 16.4%; }
+.caravan > g:nth-child(4) { --o: 25.4%; } .caravan > g:nth-child(5) { --o: 31.5%; }
+
 /* The way in: a wall with a gate, and the morning behind it */
 .first { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
 .gate { --w: min(27rem, 34vw, 66vh); --x: 24vw; --s: .68; }
