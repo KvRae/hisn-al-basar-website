@@ -118,6 +118,7 @@ footer p { font-size: .9375rem; max-width: 44rem; }
 /* A verse, letter by letter as in the app */
 .verse { text-align: center; }
 .verse blockquote { margin: 0; font: 400 clamp(1.6rem, 1.1rem + 2.4vw, 2.75rem)/2.3 "Amiri Quran", serif; color: #fff3dc; text-wrap: balance; }
+.verse .keep { white-space: nowrap; }
 .verse cite { font-style: normal; color: var(--dawn); font-size: 1rem; }
 .verse p { color: var(--on-deep); max-width: 40rem; margin: 1.75rem auto 0; }
 
@@ -129,7 +130,7 @@ footer p { font-size: .9375rem; max-width: 44rem; }
 .facts code { font: 400 .875rem/1.5 ui-monospace, monospace; display: block; color: var(--muted); }
 /* Licence and owner, in English: a line of their own, so that they never mix with Arabic. */
 .rights { display: block; font-size: .9375rem; }
-[dir=rtl] .rights { text-align: right; }
+[dir=rtl] .rights, [dir=rtl] .facts code { text-align: right; }
 .facts dd bdi { white-space: normal; }
 .facts dd ul { padding-inline-start: 1.25rem; margin-block: .5rem .75rem; }
 .facts dd li + li { margin-top: .5rem; }
