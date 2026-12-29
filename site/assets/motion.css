@@ -7,7 +7,7 @@
 @keyframes ink { 0%, 40% { clip-path: inset(-5% -5% -5% 105%); } to { clip-path: inset(-5%); } }
 @keyframes ink-latin { 0%, 40% { clip-path: inset(-5% 105% -5% -5%); } to { clip-path: inset(-5%); } }
 @keyframes dot { 0%, 72% { transform: scale(0); } 88% { transform: scale(1.35); } to { transform: none; } }
-@keyframes star { from { stroke-dasharray: 0 1; stroke-dashoffset: 0; transform: rotate(-90deg); } to { stroke-dasharray: 1 0; stroke-dashoffset: .5; transform: none; } }
+@keyframes walls { from { stroke-dasharray: 0 1; stroke-dashoffset: 0; } to { stroke-dasharray: 1 0; stroke-dashoffset: .5; } }
 @keyframes appear { from { opacity: 0; transform: translateY(1rem); } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -20,11 +20,11 @@
   h1 .ink, .hero .name .ink { animation: ink var(--t) calc(var(--begin) + var(--n, 0) * .16s) ease-in-out both; }
   [dir=ltr] h1 .ink { animation-name: ink-latin; }
   h1 .dot, .hero .name .dot { animation: dot var(--t) calc(var(--begin) + var(--n, 0) * .16s) ease-out both; }
-  .hero .star { animation: star 1.8s .1s cubic-bezier(.5, 0, .2, 1) both; }
+  .hero .walls { animation: walls 1.8s .1s cubic-bezier(.5, 0, .2, 1) both; }
   .hero p, .actions { animation: appear .8s 1.7s ease-out both; }
   .actions { animation-delay: 1.9s; }
-  .brand .mark { transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
-  .brand:hover .mark { transform: rotate(90deg); }
+  .brand .mark { transition: transform .4s cubic-bezier(.4, 0, .2, 1); }
+  .brand:hover .mark { transform: scale(1.18); }
 }
 
 @supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
@@ -36,7 +36,7 @@
   [dir=ltr] h2 .ink { animation-name: ink-latin; }
   h2 .dot { animation-name: dot; }
   footer .name { view-timeline: --title; }
-  footer .star, footer .pen, footer .ink, footer .dot { animation: star linear both; animation-timeline: --title; animation-range: entry 0% entry 100%; }
+  footer .walls, footer .pen, footer .ink, footer .dot { animation: walls linear both; animation-timeline: --title; animation-range: entry 0% entry 100%; }
   footer .pen { animation-name: pen; }
   footer .ink { animation-name: ink; }
   footer .dot { animation-name: dot; }

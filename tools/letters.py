@@ -13,7 +13,6 @@ somebody forgot.
   Aref Ruqaa: https://github.com/aliftype/aref-ruqaa, for English. Both SIL Open Font License 1.1
 """
 import html
-import math
 import re
 import sys
 from pathlib import Path
@@ -141,24 +140,32 @@ def box(lines):
             max(l.box[2] for l in lines), max(l.box[3] for l in lines))
 
 
-def star(radius, x=0, y=0):
-    """The khatam of Andalusian tiles: two squares, one turned by an eighth."""
-    dent = radius * math.cos(math.pi / 4) / math.cos(math.pi / 8)
-    tips = [(radius if i % 2 == 0 else dent, i * math.pi / 8) for i in range(16)]
-    return "M" + "L".join(f"{x + r * math.cos(a):.1f} {y + r * math.sin(a):.1f}" for r, a in tips) + "Z"
+# The walls and the gate of the logo, made by fort() and gate() in tools/draw_logo.py of the app, for a star of radius
+# 100. They begin at the foot, so that they rise from there.
+WALLS = (
+    "M"
+    "0.0 100.0L-29.3 70.7L-39.4 70.7L-39.4 76.0L-76.0 76.0L-76.0 64.0L-72.7 64.0L-72.7 27.3L"
+    "-100.0 0.0L-72.7 -27.3L-72.7 -69.7L-76.0 -69.7L-76.0 -85.7L-68.7 -85.7L-68.7 -79.0L-61.4 -79.0L"
+    "-61.4 -85.7L-54.0 -85.7L-54.0 -79.0L-46.7 -79.0L-46.7 -85.7L-39.4 -85.7L-39.4 -70.7L-29.3 -70.7L"
+    "0.0 -100.0L29.3 -70.7L39.4 -70.7L39.4 -85.7L46.7 -85.7L46.7 -79.0L54.0 -79.0L54.0 -85.7L"
+    "61.4 -85.7L61.4 -79.0L68.7 -79.0L68.7 -85.7L76.0 -85.7L76.0 -69.7L72.7 -69.7L72.7 -27.3L"
+    "100.0 0.0L72.7 27.3L72.7 27.3L72.7 64.0L76.0 64.0L76.0 76.0L39.4 76.0L39.4 70.7L"
+    "29.3 70.7Z"
+)
+GATE = "M-9.30,82.00V67.37Q-9.30,59.12 0.00,55.40Q9.30,59.12 9.30,67.37V82.00Z"
 
 
 def name(hand):
-    """The logo, placed as in tools/draw_logo.py of the app: two lines in the middle of a star, 200 wide."""
+    """The logo, placed as in tools/draw_logo.py of the app: two lines within the walls, 200 wide."""
     first, second = hand.outlines("\u062d\u0635\u0646"), hand.outlines("\u0627\u0644\u0628\u0635\u0631")
     a, b = box(first), box(second)
     second = moved(second, 1, (a[0] + a[2] - b[0] - b[2]) / 2, 80)
     l, t, r, u = box(first + second)
-    k = 125 / max(r - l, u - t)
-    lines = [moved(part, k, -k * (l + r) / 2, -k * (t + u) / 2) for part in (first, second)]
+    k = 111.7 / max(r - l, u - t)
+    lines = [moved(part, k, -k * (l + r) / 2, -k * (t + u) / 2 - 4) for part in (first, second)]
     parts = "".join(f'<g class="line">{layers(part, True)}</g>' for part in lines)
     return (f'<svg class="name" viewBox="-102 -102 204 204" aria-hidden="true">'
-            f'<path class="star" pathLength="1" d="{star(100)}"/>{parts}</svg>')
+            f'<path class="walls" pathLength="1" d="{WALLS}"/>{parts}<path class="dot gate" d="{GATE}"/></svg>')
 
 
 def main():

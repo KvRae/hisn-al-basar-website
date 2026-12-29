@@ -190,7 +190,7 @@ h2.drawn { font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem); }
 .gate { --w: min(27rem, 34vw, 66vh); --x: 24vw; --s: .68; }
 [dir=rtl] .gate { --x: -24vw; }
 .land { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.star { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.walls { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
 .tiles { opacity: .55; }
 .arch { position: absolute; bottom: 0; left: 50%; width: var(--w); height: calc(var(--w) * 1.16); max-width: none; overflow: visible; transform: translateX(calc(-50% + var(--x))); transform-origin: 50% 51%; }
 .land { transform: translate(var(--x), calc(50vh - var(--w) * .57)) scale(var(--s)); }
