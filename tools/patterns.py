@@ -84,13 +84,12 @@ def framed(name, scene):
 
 def privacy():
     stars = "".join(star(r, x, y) for r, x, y in ((5, 92, 150), (4, 268, 138), (5, 120, 92), (4, 238, 88), (6, 180, 72), (4, 76, 210), (4, 285, 205)))
-    lid = 'M150 226Q180 252 210 226'
-    lashes = "M155 233l-6 8M166 239l-3 9M180 241.500v10M194 239l3 9M205 233l6 8"
     framed("privacy", f'<path fill="{DEEP}" d="M0 0h360v380H0z"/><circle fill="url(#g)" cx="180" cy="228" r="150"/><path fill="{CREAM}" d="{stars}"/>'
            f'<g transform="translate(180 228) scale(1.080)"><path fill="{LIGHT}" stroke="{CLOTH}" stroke-width="2.200" stroke-linejoin="round" d="{WALLS}"/></g>'
            f'<rect x="136" y="158" width="88" height="142" rx="14" fill="#0b2226" stroke="{CLOTH}" stroke-width="2.500"/><rect x="143" y="166" width="74" height="126" rx="8" fill="{CREAM}"/>'
-           f'<path fill="none" stroke="{DEEP}" stroke-width="4" stroke-linecap="round" d="{lid}"/><path fill="none" stroke="{DEEP}" stroke-width="3" stroke-linecap="round" d="{lashes}"/>'
-           f'<path fill="{CLOTH}" d="{star(9, 180, 192)}"/><rect x="160" y="272" width="40" height="5" rx="2.500" fill="{CLOTH}"/>')
+           f'<path fill="none" stroke="{DEEP}" stroke-width="7" d="M163 216V201a17 17 0 0 1 34 0V216"/><rect x="153" y="213" width="54" height="45" rx="9" fill="{DEEP}"/>'
+           f'<path fill="{CLOTH}" d="{star(15, 180, 235)}"/><path fill="{DEEP}" d="M180 227a5 5 0 0 1 2.500 9.300l1.800 7.200h-8.600l1.800 -7.200a5 5 0 0 1 2.500 -9.300z"/>'
+           f'<g fill="{CLOTH}"><circle cx="162" cy="275" r="3.500"/><circle cx="174" cy="275" r="3.500"/><circle cx="186" cy="275" r="3.500"/><circle cx="198" cy="275" r="3.500"/></g>')
 
 
 def journey():
