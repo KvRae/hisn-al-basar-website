@@ -7,7 +7,8 @@
 - canonical, hreflang and sitemap addresses match the pages
 - both home pages have the same download links, and the address of the release is ready in them
 - Arabic sentences use Arabic commas, semicolons and question marks. English inside them has dir="ltr"
-- the verse on the home pages is the same, sign by sign
+- the verses on the home pages are the same, sign by sign
+- every drawn title shows the words that it says
 """
 import re
 import sys
@@ -130,6 +131,9 @@ def check_page(page, pages):
         page.error("has no title or description")
     if "default-src 'none'" not in page.meta.get("Content-Security-Policy", ""):
         page.error("has lost the policy that nothing loads from elsewhere")
+    for said, drawing in re.findall(r'<span class="said">([^<]*)</span>(.*?)</(?:h1|h2|a)>', page.text, re.S):
+        if said.split() != re.findall(r'data-word="([^"]*)"', drawing):
+            page.error(f"the drawing of “{said}” is out of date: run tools/letters.py")
     if page.dir != ("ltr" if page.lang == "en" else "rtl"):
         page.error("language and direction don't match")
     if page.name == "404.html":

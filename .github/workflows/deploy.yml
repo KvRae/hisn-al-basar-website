@@ -27,7 +27,9 @@ jobs:
           npm install --no-save --no-audit --no-fund --ignore-scripts --prefix "$RUNNER_TEMP/vnu" vnu-jar@26.11.28
           vnu="$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar"
           java -jar "$vnu" --skip-non-html site
-          java -jar "$vnu" --skip-non-css site
+          # It doesn't know these parts of CSS yet, on which site/assets/motion.css is built.
+          new=".*(animation-timeline|animation-range|view-timeline|@view-transition).*"
+          java -jar "$vnu" --filterpattern "$new" --skip-non-css site
           java -jar "$vnu" --skip-non-svg site
 
       - name: Keep the site for the deployment

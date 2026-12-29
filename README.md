@@ -4,6 +4,8 @@ The website of Hisn Al-Basar (حصن البصر), an Android app that covers ina
 blocks inappropriate sites. It has the home page, the privacy policy, help, and credits, in Arabic and English.
 
 It is plain HTML and CSS: no framework, no build step, no scripts, no cookies, and nothing from other sites.
+All the movement is CSS that follows the scrolling, in `site/assets/motion.css`. Browsers without it, and people who
+asked for less motion, get the same pages standing still.
 
 ## Layout
 
@@ -13,6 +15,7 @@ site/                    What goes online, exactly as it is here
   privacy/ help/ credits/
   404.html               The only page with addresses that start with /hisn-al-basar-website/
   assets/                Style, fonts with their licences, pictures
+tools/letters.py         Draws the calligraphy: titles, logo, the name in the header
 tools/check.py           Checks links, languages and the rules above
 .github/workflows/       Checks every change, and puts main online
 ```
@@ -33,7 +36,9 @@ Then open <http://localhost:8000/hisn-al-basar-website/>.
 - Every page exists twice, in Arabic and English. Change both.
 - The header and footer are repeated in every page.
 - Run `python3 tools/check.py` before you commit. The workflow also runs the HTML checker of the W3C.
-- **Never retype or change the verse** on the home pages. It is copied byte for byte from the app.
+- **A title or the name changed?** Change the words in `<span class="said">`, then run `tools/letters.py`, which draws
+  them again. The two fonts it needs are named at its top.
+- **Never retype or change the verses** on the home pages. They are copied byte for byte from the app.
 - Use gentle words: a child may read this.
 
 ### When a version is out
