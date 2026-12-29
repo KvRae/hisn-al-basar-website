@@ -18,7 +18,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 BASE = "https://kvrae.tech/hisn-website/"
 SITE = Path(__file__).resolve().parent.parent / "site"
 RELEASE = "https://github.com/KvRae/hisn-website/releases/latest"
-PLACEHOLDERS = ("APPGALLERY_LINK",)
+PLACEHOLDERS = ("APPGALLERY_LINK", "GOOGLE_PLAY_LINK")
 LOADING_RELS = {"stylesheet", "icon", "preload", "apple-touch-icon"}
 VOID = {"meta", "link", "br", "img", "hr", "input", "wbr"}
 problems = []

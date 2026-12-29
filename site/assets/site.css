@@ -156,12 +156,12 @@ tr > :first-child { padding-inline-start: 0; }
 td { color: var(--muted); width: 33%; }
 @media (max-width: 40rem) { table { font-size: .9375rem; } th, td { padding-inline: .4rem; } }
 
-.get { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+.get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
 .get > div { border: 1px solid #6d8386; border-radius: 20px; padding: 1.5rem; }
 .get p { color: var(--on-deep); margin-top: .4rem; }
 .get .soon { display: inline-block; margin-top: 1rem; padding: .35rem 1rem; border-radius: 10px; background: var(--deep-light); color: #fff; font-weight: 600; }
 .get .button { margin-top: 1rem; }
-@media (max-width: 46rem) { .get { grid-template-columns: 1fr; } }
+@media (max-width: 60rem) { .get { grid-template-columns: 1fr; } }
 
 /* Pages to read */
 .page { padding-block: clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 5vw, 4rem); }

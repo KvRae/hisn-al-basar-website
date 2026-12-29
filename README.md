@@ -58,8 +58,8 @@ The first time:
 5. At the top of both pages, the button says "When can I get it?" («متى يتوفر؟»). Change it to "Download" («تنزيل»).
 6. Run `python3 tools/check.py`. It fails if the two pages have different links.
 
-Later releases need no change here. The link to AppGallery works the same way: put its address in place of
-`APPGALLERY_LINK` once the store shows the app.
+Later releases need no change here. The links to AppGallery and Google Play work the same way: put the
+address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK` once that store shows the app.
 
 ### When the app changes
 
