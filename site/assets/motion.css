@@ -1,0 +1,122 @@
+/* All that moves, without a script. Without this file, or for people who asked their device for less motion,
+   the site stands still and everything can be seen. */
+@view-transition { navigation: auto; }
+
+/* The pen: it starts at one tip and follows both edges until they meet. */
+@keyframes pen { 0% { stroke-dasharray: 0 1; stroke-dashoffset: 0; opacity: 1; } 65% { stroke-dasharray: 1 0; stroke-dashoffset: .5; opacity: 1; } to { stroke-dasharray: 1 0; stroke-dashoffset: .5; opacity: 0; } }
+@keyframes ink { 0%, 40% { clip-path: inset(-5% -5% -5% 105%); } to { clip-path: inset(-5%); } }
+@keyframes ink-latin { 0%, 40% { clip-path: inset(-5% 105% -5% -5%); } to { clip-path: inset(-5%); } }
+@keyframes dot { 0%, 72% { transform: scale(0); } 88% { transform: scale(1.35); } to { transform: none; } }
+@keyframes star { from { stroke-dasharray: 0 1; stroke-dashoffset: 0; transform: rotate(-90deg); } to { stroke-dasharray: 1 0; stroke-dashoffset: .5; transform: none; } }
+@keyframes appear { from { opacity: 0; transform: translateY(1rem); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot { transform-box: fill-box; transform-origin: center; }
+  .word:nth-of-type(2) { --n: 1; } .word:nth-of-type(3) { --n: 2; } .word:nth-of-type(4) { --n: 3; } .word:nth-of-type(n+5) { --n: 4; }
+  h1, .hero .name { --t: 1.9s; --begin: .15s; }
+  .hero h1 { --begin: .9s; }
+  .hero .line + .line { --n: 1.4; }
+  h1 .pen, .hero .name .pen { animation: pen var(--t) calc(var(--begin) + var(--n, 0) * .16s) ease-in-out both; }
+  h1 .ink, .hero .name .ink { animation: ink var(--t) calc(var(--begin) + var(--n, 0) * .16s) ease-in-out both; }
+  [dir=ltr] h1 .ink { animation-name: ink-latin; }
+  h1 .dot, .hero .name .dot { animation: dot var(--t) calc(var(--begin) + var(--n, 0) * .16s) ease-out both; }
+  .hero .star { animation: star 1.8s .1s cubic-bezier(.5, 0, .2, 1) both; }
+  .hero p, .actions { animation: appear .8s 1.7s ease-out both; }
+  .actions { animation-delay: 1.9s; }
+  .brand .mark { transition: transform .8s cubic-bezier(.4, 0, .2, 1); }
+  .brand:hover .mark { transform: rotate(90deg); }
+}
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+@media (prefers-reduced-motion: no-preference) {
+  /* A thread of ink along the top shows how far one has read. */
+  body::before { content: ""; position: fixed; z-index: 5; inset: 0 0 auto; height: 3px; background: var(--dawn); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
+  [dir=rtl] body::before { transform-origin: right; }
+
+  /* Titles are written as they come up */
+  h2.drawn { view-timeline: --title; }
+  h2 .pen, h2 .ink, h2 .dot { animation: pen linear both; animation-timeline: --title; animation-range: entry calc(var(--n, 0) * 18%) cover calc(24% + var(--n, 0) * 2%); }
+  h2 .ink { animation-name: ink; }
+  [dir=ltr] h2 .ink { animation-name: ink-latin; }
+  h2 .dot { animation-name: dot; }
+  footer .name { view-timeline: --title; }
+  footer .star, footer .pen, footer .ink, footer .dot { animation: star linear both; animation-timeline: --title; animation-range: entry 0% entry 100%; }
+  footer .pen { animation-name: pen; }
+  footer .ink { animation-name: ink; }
+  footer .dot { animation-name: dot; }
+
+  /* Pictures and points come up and settle */
+  .three > div, .also li, .steps li, .get > div, .facts > div, .plain li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  .three > div { view-timeline: --card; animation-name: near; animation-range: entry 0% cover 30%; }
+  .cover { animation: cover linear both; animation-timeline: --card; animation-range: cover 28% cover 48%; }
+  .person { filter: blur(8px); animation: blur linear both; animation-timeline: --card; animation-range: cover 28% cover 46%; }
+  .slash { stroke-dasharray: 1; animation: slash linear both; animation-timeline: --card; animation-range: cover 30% cover 46%; }
+  .steps li::before { transform-origin: bottom; animation: gate linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+
+  /* The tiles move slower than the page */
+  .verse, #download, footer { animation: tiles linear both; animation-timeline: view(); }
+
+  /* A verse appears line after line, from the right */
+  .verse blockquote { view-timeline: --verse; }
+  .written { padding-block: 1.15em; color: transparent; background: linear-gradient(to left, currentColor, currentColor) no-repeat 100% 0 / 0% 100%; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
+  .verse .written { --verse-ink: #fff3dc; animation: write linear both; animation-timeline: --verse; animation-range: entry 40% cover 48%; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+  /* Through the gate: the doors open, one walks through, and the morning is there. */
+  .gate { height: 340vh; height: 340svh; view-timeline: --gate; }
+  .gate .stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; overflow: hidden; }
+  .first, .inside { grid-area: 1 / 1; min-height: 0; }
+  .first { position: static; overflow: visible; }
+  .land { z-index: 0; }
+  .inside { position: relative; z-index: 1; background: none; padding-top: 12vh; }
+  .wall { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .front { z-index: 3; }
+  .gate :is(.front, .arch, .land, .door, .dusk, .sun, .far, .near, .written, cite) { animation: leave linear both; animation-timeline: --gate; animation-range: contain 5% contain 24%; }
+  .gate .front:focus-within { animation: none; }
+  /* It hardly moves, but makes the browser draw the arch afresh at every size, so that it stays sharp. */
+  .gate .tiles { animation: breathe linear both; animation-timeline: --gate; }
+  .gate .door { animation-name: door; animation-timing-function: ease-in-out; animation-range: contain 2% contain 34%; }
+  .gate .dusk { animation-name: dusk; animation-range: contain 0% contain 36%; }
+  .gate .arch { animation-name: through; animation-timing-function: cubic-bezier(.75, 0, .85, .35); animation-range: contain 14% contain 64%; }
+  .gate .land { animation-name: closer; animation-timing-function: ease-in-out; animation-range: contain 20% contain 66%; }
+  .gate .sun { animation-name: sun; animation-timing-function: ease-out; animation-range: contain 6% contain 80%; }
+  .gate .far { animation-name: far; animation-range: contain 30% contain 100%; }
+  .gate .near { animation-name: near-hill; animation-range: contain 30% contain 100%; }
+  .gate .written { --verse-ink: #10262a; animation-name: write; animation-range: contain 58% contain 86%; }
+  .gate cite { animation-name: appear; animation-range: contain 84% contain 90%; }
+
+  /* Through the stars, to what is seen and where it stays */
+  .eye { height: 290vh; height: 290svh; margin-bottom: -60vh; margin-bottom: -60svh; view-timeline: --eye; }
+  .eye + .band { position: relative; z-index: 1; }
+  .eye .stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; }
+  .eye .stage > * { grid-area: 1 / 1; }
+  .rosette { animation: into linear both; animation-timeline: --eye; animation-timing-function: cubic-bezier(.7, 0, .85, .3); animation-range: contain 4% contain 76%; }
+  .ring, .view { animation: turn linear both; animation-timeline: --eye; animation-range: cover 10% contain 82%; }
+  .r2, .r4 { animation-name: turn-back; }
+  .eye p { align-self: end; padding-bottom: 7vh; text-shadow: 0 0 1rem #0f2e33, 0 0 .4rem #0f2e33; z-index: 1; animation: leave linear both; animation-timeline: --eye; animation-range: contain 18% contain 42%; }
+  .light { display: block; width: 100%; height: 100%; animation: appear linear both; animation-timeline: --eye; animation-range: contain 60% contain 70%; }
+}
+}
+
+@keyframes read { from { transform: scaleX(0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
+@keyframes near { from { opacity: 0; transform: translateY(4rem) scale(.86); } }
+@keyframes cover { from { transform: translateY(-224px); } }
+@keyframes blur { from { filter: blur(0); } }
+@keyframes slash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes gate { from { transform: scaleY(0); } }
+@keyframes tiles { from { background-position: 50% -140px; } to { background-position: 50% 140px; } }
+@keyframes write { from { color: transparent; background-image: linear-gradient(var(--verse-ink), var(--verse-ink)); background-size: 0% 100%; } 99% { color: transparent; background-image: linear-gradient(var(--verse-ink), var(--verse-ink)); background-size: 100% 100%; } to { color: var(--verse-ink); background-image: none; } }
+@keyframes leave { to { opacity: 0; transform: translateY(-5vh); visibility: hidden; } }
+@keyframes door { from { transform: scaleX(.94); } to { transform: scaleX(0); visibility: hidden; } }
+@keyframes dusk { from { opacity: .55; } to { opacity: 0; visibility: hidden; } }
+@keyframes sun { from { transform: translateY(170px); } }
+@keyframes far { to { transform: translateY(-26px); } }
+@keyframes near-hill { to { transform: translateY(24px) scale(1.04); } }
+@keyframes through { to { transform: translate(-50%, calc(-50vh + var(--w) * .57)) scale(16); } }
+@keyframes breathe { to { transform: translateY(-3px); } }
+@keyframes closer { to { transform: none; } }
+@keyframes into { from { transform: scale(.8); } to { transform: scale(14); } }
+@keyframes turn { from { transform: rotate(-60deg); } to { transform: rotate(45deg); } }
+@keyframes turn-back { from { transform: rotate(75deg); } to { transform: rotate(-45deg); } }

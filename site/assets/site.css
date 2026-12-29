@@ -49,7 +49,6 @@ bdi { white-space: nowrap; }
 /* Head and foot */
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.75rem; padding-block: 1rem; }
 .brand { display: inline-flex; align-items: center; gap: .6rem; margin-inline-end: auto; color: #fff; font-weight: 600; font-size: 1.25rem; text-decoration: none; min-height: 44px; }
-.brand svg { width: 1.9rem; height: 1.9rem; color: var(--dawn); }
 .top nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .top nav a, .top .tongue { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-deep); text-decoration: none; font-size: 1rem; }
 .top nav a:hover, .top .tongue:hover { color: #fff; text-decoration: underline; }
@@ -62,31 +61,11 @@ footer li a { display: inline-flex; align-items: center; min-height: 44px; color
 footer p { font-size: .9375rem; max-width: 44rem; }
 
 /* The view from inside the fort */
-.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem 4rem; align-items: end; }
-.hero > div { padding-block: clamp(1.5rem, 5vw, 4.5rem) clamp(2.5rem, 7vw, 6rem); align-self: center; }
 .hero p { color: var(--on-deep); font-size: 1.1875rem; margin-top: 1.25rem; max-width: 33rem; }
-.hero .arch { width: min(100%, 27rem); margin-inline: auto; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; }
 .button { display: inline-flex; align-items: center; min-height: 54px; padding: .5rem 1.6rem; border-radius: 16px; background: var(--dawn); color: #10262a; font-weight: 600; text-decoration: none; }
 .button:hover { background: #ffc8ad; }
 .actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
-@media (max-width: 46rem) {
-  .hero { grid-template-columns: 1fr; gap: 0; }
-  .hero > div { padding-bottom: 2rem; }
-  .hero .arch { width: min(72%, 18rem); }
-}
-.door { transform-box: view-box; transform: scaleX(0); }
-.door.a { transform-origin: 36px 0; }
-.door.b { transform-origin: 164px 0; }
-@media (prefers-reduced-motion: no-preference) {
-  .door { animation: door 1.5s .5s cubic-bezier(.45, 0, .3, 1) backwards; }
-  .sun { animation: sun 1.7s .5s cubic-bezier(.3, 0, .2, 1) backwards; }
-  .dusk { animation: dusk 1.5s .5s backwards; }
-}
-.dusk { opacity: 0; }
-@keyframes door { from { transform: scaleX(1); } }
-@keyframes sun { from { transform: translateY(60px); } }
-@keyframes dusk { from { opacity: .6; } }
 
 /* What it does */
 .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 3rem; margin-top: 2.5rem; }
@@ -121,7 +100,7 @@ footer p { font-size: .9375rem; max-width: 44rem; }
 /* A verse, letter by letter as in the app */
 .verse { text-align: center; }
 .verse blockquote { margin: 0; font: 400 clamp(1.6rem, 1.1rem + 2.4vw, 2.75rem)/2.3 "Amiri Quran", serif; color: #fff3dc; text-wrap: balance; }
-.verse .keep { white-space: nowrap; }
+.keep { white-space: nowrap; }
 .verse cite { font-style: normal; color: var(--dawn); font-size: 1rem; }
 .verse p { color: var(--on-deep); max-width: 40rem; margin: 1.75rem auto 0; }
 
@@ -185,3 +164,75 @@ td { color: var(--muted); width: 33%; }
 
 @media (forced-colors: active) { .button, .steps li::before { border: 1px solid; } }
 @media print { .top nav, .tongue, footer, .skip, .toc { display: none; } .deep { background: none; color: #000; } .page p { color: #000; } }
+
+/* Calligraphy: drawn by tools/letters.py. The words themselves are in .said, for whoever can't see the drawing. */
+.said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:root { --dot: #d9653a; }
+@media (prefers-color-scheme: dark) { :root { --dot: var(--dawn); } }
+.deep, footer { --dot: var(--dawn); }
+.drawn { position: relative; display: flex; flex-wrap: wrap; gap: .1em .3em; }
+.word { flex: none; overflow: visible; max-width: none; }
+.ink { fill: currentColor; }
+.pen { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0; }
+.dot { fill: var(--dot); }
+h1.drawn { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); }
+h2.drawn { font-size: clamp(1.9rem, 1.45rem + 1.9vw, 3rem); }
+[dir=rtl] h1.drawn { font-size: clamp(2.3rem, 1.5rem + 3.6vw, 4.25rem); }
+[dir=rtl] h2.drawn { font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.5rem); }
+[lang=ar] .brand { font-size: 2rem; }
+.brand .mark { width: 2.1rem; height: 2.1rem; }
+.brand .word { max-width: none; }
+.brand { position: relative; color: var(--dawn); --dot: #fff3dc; gap: .3em; }
+.name { color: var(--dawn); --dot: #fff3dc; height: auto; overflow: visible; }
+
+/* The way in: a wall with a gate, and the morning behind it */
+.first { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.gate { --w: min(27rem, 34vw, 66vh); --x: 24vw; --s: .68; }
+[dir=rtl] .gate { --x: -24vw; }
+.land { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.star { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+.tiles { opacity: .55; }
+.arch { position: absolute; bottom: 0; left: 50%; width: var(--w); height: calc(var(--w) * 1.16); max-width: none; overflow: visible; transform: translateX(calc(-50% + var(--x))); transform-origin: 50% 51%; }
+.land { transform: translate(var(--x), calc(50vh - var(--w) * .57)) scale(var(--s)); }
+.front { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.hero { display: block; flex: 1; align-content: center; }
+.hero > div { width: 48%; padding-block: 1rem 3rem; }
+.hero .name { width: min(18rem, 34vh); margin-bottom: 1.5rem; }
+@media (max-width: 46rem) {
+  .gate, [dir=rtl] .gate { --x: 0vw; --s: .42; --w: clamp(7rem, (100vh - 35rem) * .8, 17rem); }
+  .hero { align-content: start; }
+  .hero > div { width: auto; padding-block: .5rem 9rem; }
+  .hero .name { width: 9rem; margin-bottom: .75rem; }
+  .hero p { font-size: 1.0625rem; margin-top: .9rem; }
+  .actions { margin-top: 1.25rem; }
+}
+@media (max-width: 46rem) and (max-height: 48rem) {
+  .hero .name { width: 7rem; }
+  .hero h1.drawn { font-size: 1.9rem; }
+  .hero p { font-size: 1rem; line-height: 1.6; margin-top: .6rem; }
+  .actions { margin-top: .9rem; gap: .5rem 1.1rem; }
+  .hero .button { min-height: 48px; padding-inline: 1.1rem; }
+}
+.inside { padding: 4rem 1.25rem; text-align: center; color: #10262a; background: linear-gradient(#f7a58a, #ffd7a6); }
+.inside blockquote { margin: 0 auto; max-width: 52rem; font: 400 clamp(1.5rem, 1rem + 2.3vw, 2.9rem)/2.45 "Amiri Quran", serif; text-wrap: balance; }
+.inside cite { font-style: normal; font-weight: 600; }
+
+/* Stars within stars, as on the walls of the Alhambra. In the last one is what comes next. */
+.eye { overflow: clip; }
+.eye .stage { position: relative; display: grid; place-items: center; padding-block: 4rem; overflow: hidden; }
+.rosette { width: 80vmin; height: 80vmin; overflow: visible; }
+.ring { fill: none; stroke: var(--dawn); stroke-width: .7; fill-rule: evenodd; transform-origin: 0 0; }
+.r2, .r4 { stroke: #3f7a80; }
+.r1 { fill: var(--deep-light); } .r3 { fill: #16393f; } .r5 { fill: #123439; }
+.r2, .r4 { fill: var(--deep); }
+.view { fill: var(--ground); }
+.light { display: none; background: var(--ground); }
+.eye p { color: #fff; font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem); font-weight: 600; text-align: center; padding-inline: 1.25rem; }
+/* Tiles on the dark parts, quiet enough to read on. */
+.verse, .eye .stage, #download, footer, .deep:not(.first):has(> .wrap > .top) { background-image: linear-gradient(rgb(15 46 51 / .45), rgb(15 46 51 / .45)), url(img/zellij.svg); background-position: 50% 0; }
+footer .name { width: 9rem; margin-bottom: 1.5rem; }
+@media print { .gate .land, .arch, .eye, .name { display: none; } }
+.door { transform-box: view-box; transform: scaleX(0); }
+.door.a { transform-origin: 36px 0; }
+.door.b { transform-origin: 164px 0; }
+.dusk { opacity: 0; }
