@@ -26,6 +26,8 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 
+from letters_shapes import GATE, WALLS
+
 SITE = Path(__file__).resolve().parent.parent / "site"
 SMALLEST_DOT, LARGEST_DOT = 0.001, 0.035  # of a square em
 SAID = re.compile(r'(<span class="said">([^<]+)</span>)(?:<svg class="word".*?</svg>\s*)*', re.S)
@@ -138,21 +140,6 @@ def moved(lines, k, x, y):
 def box(lines):
     return (min(l.box[0] for l in lines), min(l.box[1] for l in lines),
             max(l.box[2] for l in lines), max(l.box[3] for l in lines))
-
-
-# The walls and the gate of the logo, made by fort() and gate() in tools/draw_logo.py of the app, for a star of radius
-# 100. They begin at the foot, so that they rise from there.
-WALLS = (
-    "M"
-    "0.0 100.0L-29.3 70.7L-39.4 70.7L-39.4 76.0L-76.0 76.0L-76.0 64.0L-72.7 64.0L-72.7 27.3L"
-    "-100.0 0.0L-72.7 -27.3L-72.7 -69.7L-76.0 -69.7L-76.0 -85.7L-68.7 -85.7L-68.7 -79.0L-61.4 -79.0L"
-    "-61.4 -85.7L-54.0 -85.7L-54.0 -79.0L-46.7 -79.0L-46.7 -85.7L-39.4 -85.7L-39.4 -70.7L-29.3 -70.7L"
-    "0.0 -100.0L29.3 -70.7L39.4 -70.7L39.4 -85.7L46.7 -85.7L46.7 -79.0L54.0 -79.0L54.0 -85.7L"
-    "61.4 -85.7L61.4 -79.0L68.7 -79.0L68.7 -85.7L76.0 -85.7L76.0 -69.7L72.7 -69.7L72.7 -27.3L"
-    "100.0 0.0L72.7 27.3L72.7 27.3L72.7 64.0L76.0 64.0L76.0 76.0L39.4 76.0L39.4 70.7L"
-    "29.3 70.7Z"
-)
-GATE = "M-9.30,82.00V67.37Q-9.30,59.12 0.00,55.40Q9.30,59.12 9.30,67.37V82.00Z"
 
 
 def name(hand):

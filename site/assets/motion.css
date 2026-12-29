@@ -49,6 +49,10 @@
   .slash { stroke-dasharray: 1; animation: slash linear both; animation-timeline: --card; animation-range: cover 30% cover 46%; }
   .steps li::before { transform-origin: bottom; animation: gate linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
 
+  /* Pictures come out of the wall, and the lanterns swing a little */
+  .picture, .aside { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  .lanterns { transform-origin: 50% 0; animation-name: swing; animation-range: cover 0% cover 100%; }
+
   /* The tiles move slower than the page */
   .verse, #download, footer { animation: tiles linear both; animation-timeline: view(); }
 
@@ -113,6 +117,7 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 @keyframes near { from { opacity: 0; transform: translateY(4rem) scale(.86); } }
+@keyframes swing { 0% { transform: rotate(-5deg); } 35% { transform: rotate(4deg); } 65% { transform: rotate(-3deg); } to { transform: rotate(2deg); } }
 @keyframes cover { from { transform: translateY(-224px); } }
 @keyframes blur { from { filter: blur(0); } }
 @keyframes slash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

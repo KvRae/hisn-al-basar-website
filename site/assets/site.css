@@ -244,6 +244,44 @@ footer .name { width: 9rem; margin-bottom: 1.5rem; }
 .door.b { transform-origin: 164px 0; }
 .dusk { opacity: 0; }
 
+/* Andalusian patterns on the light parts, drawn by tools/patterns.py: clear at the sides, where the page is wider
+   than its words, and faint behind these. */
+:root { --pattern: #8fb5b6; --sides: linear-gradient(90deg, #000d calc(50% - 46rem), #0002 calc(50% - 35rem), #0002 calc(50% + 35rem), #000d calc(50% + 46rem)); }
+@media (prefers-color-scheme: dark) { :root { --pattern: #2f5e64; } }
+.band { position: relative; isolation: isolate; }
+.sebka::before, .birds::before, .tiled::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--pattern);
+  -webkit-mask-image: var(--shape), var(--sides); mask-image: var(--shape), var(--sides);
+  -webkit-mask-position: 50% 0; mask-position: 50% 0; -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+/* This one follows on plain light, so it begins softly. */
+.eye + .band::before { -webkit-mask-image: var(--shape), var(--sides), linear-gradient(transparent, #000 14rem); mask-image: var(--shape), var(--sides), linear-gradient(transparent, #000 14rem); }
+.sebka { --shape: url(img/sebka.svg); } .birds { --shape: url(img/birds.svg); } .tiled { --shape: url(img/zellij.svg); }
+
+/* The dark parts are walls, so they have battlements. A strip of tiles lies between the light ones. */
+.verse::after, #download::after, footer::before { content: ""; position: absolute; inset: -25px 0 auto; height: 26px; background: var(--deep); -webkit-mask-image: url(img/battlements.svg); mask-image: url(img/battlements.svg); -webkit-mask-position: 50% 0; mask-position: 50% 0; }
+.raised::after { content: ""; position: absolute; inset: -8px 0 auto; height: 16px; background: url(img/bar-wall.svg) 50% 0; }
+#download + footer::before, .deep:has(main) + footer::before { display: none; }
+footer { position: relative; }
+
+/* Pictures where there was only empty wall */
+.picture { width: min(100%, 21rem); height: auto; margin-top: 2rem; border-radius: 24px; }
+.aside { float: inline-end; width: 21rem; height: auto; margin: 0 0 1.5rem 2rem; margin-inline: 2rem 0; }
+#versions .scroll, #download .get { clear: both; }
+.lanterns { width: 24rem; margin-top: calc(-1.25rem - clamp(3rem, 7vw, 5.5rem)); }
+footer { padding-bottom: 0; background-size: auto, 140px; }
+footer .wrap::after { content: ""; display: block; height: clamp(7rem, 19vw, 17rem); margin: 1rem calc(50% - 50vw) 0; background: url(img/skyline.svg) 50% 100% / max(100%, 62rem) auto no-repeat; }
+@media (min-width: 60.01rem) {
+  .steps li::before { width: 100%; height: auto; aspect-ratio: 240 / 150; padding-top: 14%; font-size: 1.75rem; color: var(--dawn); background: url(img/arch-step.svg) 50% 100% / 100% auto no-repeat; border-radius: 12px 12px 0 0; }
+}
+@media (max-width: 60rem) { .aside { float: none; margin: 0 auto 1.5rem; width: min(17rem, 80%); } .lanterns { margin-top: calc(-1.25rem - clamp(3rem, 7vw, 5.5rem)); } }
+@media (max-width: 52rem) { .picture { width: min(80%, 17rem); margin-inline: auto; } }
+/* Beside a page to read stands a wall of tiles, with a lantern. */
+@media (min-width: 70rem) {
+  .reading .read::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: max(17rem, 50vw - 24rem); background: url(img/lanterns.svg) 50% 0 / 20rem auto no-repeat, url(img/zellij.svg) 50% 0, var(--deep); border-inline-start: 6px solid var(--dawn); }
+}
+@media print { .picture, .aside, footer .wrap::after, .band::before, .band::after { display: none; } }
+
 /* The pointer is a reed pen, and over links the star. Its tip, or middle, is where the click goes. */
 @media (pointer: fine) {
   html { cursor: url(img/cursor-pen.png) 2 2, auto; cursor: image-set(url(img/cursor-pen.png) 1x, url(img/cursor-pen-2x.png) 2x) 2 2, auto; }
