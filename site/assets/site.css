@@ -135,12 +135,42 @@ tr > :first-child { padding-inline-start: 0; }
 td { color: var(--muted); width: 33%; }
 @media (max-width: 40rem) { table { font-size: .9375rem; } th, td { padding-inline: .4rem; } }
 
-.get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
-.get > div { border: 1px solid #6d8386; border-radius: 20px; padding: 1.5rem; }
-.get p { color: var(--on-deep); margin-top: .4rem; }
-.get .soon { display: inline-block; margin-top: 1rem; padding: .35rem 1rem; border-radius: 10px; background: var(--deep-light); color: #fff; font-weight: 600; }
-.get .button { margin-top: 1rem; }
-@media (max-width: 60rem) { .get { grid-template-columns: 1fr; } }
+/* Every shop is a stall in the market */
+.get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2rem; }
+.get > div { display: flex; flex-direction: column; align-items: start; overflow: hidden; border: 1px solid #55787c; border-radius: 24px; padding: 0 1.5rem 1.5rem; background: #153c42; transition: border-color .25s; }
+.get > div:hover { border-color: var(--dawn); }
+.get > div > img { display: block; width: calc(100% + 3rem); max-width: none; height: auto; margin: 0 -1.5rem 1.35rem; border-bottom: 2px solid var(--dawn); }
+.get h3 { font-size: 1.3125rem; }
+.get p { color: var(--on-deep); margin-top: .3rem; }
+.get ul { list-style: none; margin: 1rem 0 1.5rem; padding: 0; color: var(--on-deep); }
+.get li, .both li { display: flex; gap: .6rem; align-items: start; margin-top: .4rem; }
+.get li .icon, .both li .icon { flex: none; width: 1.25rem; height: 1.25rem; margin-top: .25rem; }
+.get li .icon { color: var(--dawn); }
+.get .soon, .get .button { margin-top: auto; }
+.get .soon { padding: .45rem 1.25rem; border: 1.5px solid var(--dawn); border-radius: 12px; color: var(--dawn); font-weight: 600; }
+
+/* The mark comes unchanged from brand.github.com, which allows it as a link to a project there. */
+.ends { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: auto; }
+.github { display: inline-flex; align-items: center; gap: .6rem; padding-block: .4rem; color: #fff; }
+.github img { width: 1.75rem; height: auto; }
+
+/* The two versions are two gates */
+.gates { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 2.5rem; }
+.gates article { display: grid; grid-template-columns: 9.25rem 1fr; grid-template-rows: auto auto 1fr; column-gap: 1.75rem; padding: 1.75rem; background: var(--raised); border: 1px solid var(--line); border-radius: 28px; }
+.gates img { grid-row: span 3; width: 100%; height: auto; align-self: end; margin-bottom: -1.75rem; }
+.gates h3 { font-size: 1.5rem; }
+.gates p { color: var(--muted); margin-top: .25rem; }
+.gates dl { margin: 1.1rem 0 0; }
+.gates dl > div { position: relative; padding: .6rem 0; padding-inline-start: 2.25rem; border-top: 1px solid var(--line); }
+.gates .icon { position: absolute; inset-inline-start: 0; top: .75rem; width: 1.5rem; height: 1.5rem; color: var(--ink); }
+.gates dt { font-size: .9375rem; color: var(--muted); }
+.gates dd { margin: 0; font-weight: 600; }
+.both { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2.5rem; margin-top: 1.75rem; padding: 1.1rem 1.75rem; border-radius: 20px; background: var(--deep); color: #fff; }
+.both ul { display: flex; flex-wrap: wrap; gap: 0 2.5rem; list-style: none; margin: 0; padding: 0; }
+.both .icon { color: var(--dawn); }
+@media (max-width: 66rem) { .gates { grid-template-columns: 1fr; } }
+@media (max-width: 34rem) { .gates article { grid-template-columns: 5.5rem 1fr; column-gap: 1.1rem; padding: 1.25rem; } .gates img { grid-row: span 2; align-self: start; margin: 0; } .gates h3 { align-self: end; } .gates dl { grid-column: 1 / -1; } }
+@media (max-width: 60rem) { .get { grid-template-columns: 1fr; max-width: 30rem; } }
 
 /* Pages to read */
 .page { padding-block: clamp(1.25rem, 4vw, 2.5rem) clamp(2.5rem, 5vw, 4rem); }
@@ -267,10 +297,12 @@ footer { position: relative; }
 /* Pictures where there was only empty wall */
 .picture { width: min(100%, 21rem); height: auto; margin-top: 2rem; border-radius: 24px; }
 .aside { float: inline-end; width: 21rem; height: auto; margin: 0 0 1.5rem 2rem; margin-inline: 2rem 0; }
-#versions .scroll, #download .get { clear: both; }
+#download .get { clear: both; }
+/* The swinging lanterns must not make the page wider */
+#download { overflow-x: clip; }
 .lanterns { width: 24rem; margin-top: calc(-1.25rem - clamp(3rem, 7vw, 5.5rem)); }
-footer { padding-bottom: 0; background-size: auto, 140px; }
-footer .wrap::after { content: ""; display: block; height: clamp(7rem, 19vw, 17rem); margin: 1rem calc(50% - 50vw) 0; background: url(img/skyline.svg) 50% 100% / max(100%, 62rem) auto no-repeat; }
+footer { --town: clamp(7rem, 19vw, 17rem); padding-bottom: calc(var(--town) + 1rem); background-size: auto, 140px; }
+footer .wrap::after { content: ""; position: absolute; inset: auto 0 0; height: var(--town); background: url(img/skyline.svg) 50% 100% / max(100%, 62rem) auto no-repeat; }
 @media (min-width: 60.01rem) {
   .steps li::before { width: 100%; height: auto; aspect-ratio: 240 / 150; padding-top: 14%; font-size: 1.75rem; color: var(--dawn); background: url(img/arch-step.svg) 50% 100% / 100% auto no-repeat; border-radius: 12px 12px 0 0; }
 }

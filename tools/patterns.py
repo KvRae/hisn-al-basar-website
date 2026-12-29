@@ -6,7 +6,7 @@ Usage: patterns.py     (writes into site/assets/img; site.css places them)
 import math
 from pathlib import Path
 
-from desert import CLOTH, CREAM, DARK, palm, walker
+from desert import BLANKET, CLOTH, CREAM, DARK, camel, palm, walker
 from letters_shapes import GATE, WALLS
 
 IMG = Path(__file__).resolve().parent.parent / "site/assets/img"
@@ -127,7 +127,40 @@ def gates():
     leaf = '<path fill="none" stroke="#3b646a" stroke-width="2.500" d="M{0} 112c0-22 12-38 28-46v66H{0}zM{0} 148h28v88H{0}z"/>'
     doors = (f'<path fill="#25464b" d="M0 0h148v250H0z"/>{leaf.format(34)}<g transform="matrix(-1 0 0 1 148 0)">{leaf.format(34)}</g><path stroke="#0b2226" stroke-width="2" d="M74 0V250"/>'
              f'<path fill="{CLOTH}" d="M22 138h104v9H22z"/><path fill="{CLOTH}" stroke="#25464b" stroke-width="2" d="{star(20, 74, 142)}"/><path fill="#25464b" d="M74 136a4 4 0 0 1 2 7.500l1.500 7h-7l1.500 -7a4 4 0 0 1 2 -7.500z"/>')
-    save("gates", 340, 250, '<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#f7a58a"/><stop offset=".75" stop-color="#ffd7a6"/></linearGradient></defs>' + way(8, view) + way(184, doors))
+    sky = '<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#f7a58a"/><stop offset=".75" stop-color="#ffd7a6"/></linearGradient></defs>'
+    save("gate-open", 148, 250, sky + way(0, view))
+    save("gate-locked", 148, 250, way(0, doors))
+
+
+def phone(x, y, screen):
+    return (f'<g transform="translate({x} {y})"><rect width="58" height="98" rx="9" fill="#0b2226" stroke="{CLOTH}" stroke-width="2"/><rect x="5" y="6" width="48" height="86" rx="5" fill="{CREAM}"/>'
+            f'<g transform="translate(29 38) scale(.170)"><path fill="{DEEP}" d="{WALLS}"/><path fill="#ffd48f" d="{GATE}"/></g>{screen}</g>')
+
+
+def market(name, stripes, goods):
+    """A stall in the souk: an arch in the wall, an awning over it, and a counter."""
+    arch = lobed(180, 201, 250, 178, 9)
+    w, n = 28, 10
+    awning = "".join(f'<path fill="{stripes[i % 2]}" d="M{52 + i * 25.6:.1f} 34H{52 + (i + 1) * 25.6:.1f}L{40 + (i + 1) * w} 74a14 11 0 0 1 -28 0z"/>' for i in range(n))
+    save(name, 360, 220,
+         f'<defs><radialGradient id="g"><stop stop-color="#ffd48f" stop-opacity=".6"/><stop offset="1" stop-color="{CLOTH}" stop-opacity="0"/></radialGradient></defs>'
+         f'<path fill="{LIGHT}" d="M0 0h360v220H0z"/><path fill="none" stroke="{LINE}" stroke-width="1.5" d="{star(17, 24, 110)}{star(7, 24, 110)}{star(17, 336, 110)}{star(7, 336, 110)}{star(17, 24, 156)}{star(7, 24, 156)}{star(17, 336, 156)}{star(7, 336, 156)}"/>'
+         f'<path fill="{DEEP}" stroke="{CLOTH}" stroke-width="2" d="{arch}"/><ellipse fill="url(#g)" cx="180" cy="135" rx="118" ry="84"/>'
+         f'{goods}<path fill="{DARK}" d="M36 184h288v36H36z"/><path fill="{CLOTH}" d="M30 178h300v8H30z"/><path fill="none" stroke="#8a5a5a" stroke-width="1.5" d="{"".join(star(9, x, 203) for x in range(60, 320, 30))}"/>'
+         f'{awning}<path fill="{DARK}" d="M48 28h264v7H48z"/>')
+
+
+def stalls():
+    line = f'<path stroke="{DEEP}" stroke-opacity=".3" stroke-width="4" stroke-linecap="round" d="M17 68H41M21 77H37"/>'
+    bag = lambda x, colour: (f'<path fill="none" stroke="{CREAM}" stroke-width="2.5" d="M{x + 12} 142v-7a9 9 0 0 1 18 0v7"/><path fill="{colour}" d="M{x} 141h42l4 37h-50z"/><path fill="{CREAM}" d="{star(9, x + 21, 160)}"/>')
+    jar = lambda x, colour: f'<path fill="{colour}" d="M{x} 178c-13 -9 -13 -25 -3 -31v-7h-3v-4h20v4h-3v7c10 6 10 22 -3 31z"/><path fill="none" stroke="{CREAM}" stroke-width="1.5" d="M{x - 8} 158h24M{x - 7} 163h22"/>'
+    market("stall-huawei", ("#c4583f", CREAM), bag(82, "#c4583f") + phone(151, 80, line) + jar(240, "#0e6469") + jar(268, "#a2482f"))
+    market("stall-play", ("#0e7a80", CREAM), jar(88, "#a2482f") + jar(116, "#0e6469") + phone(151, 80, line) + bag(228, "#0e7a80"))
+    crate = (f'<g transform="translate(-2 -72)"><path fill="#a2482f" stroke="{DARK}" stroke-width="1.500" d="M-16 -22h32v27h-32z"/><path fill="none" stroke="{CREAM}" stroke-width="1.800" d="M0 -22V-6M-6 -11L0 -5L6 -11M-7 0H7"/></g>')
+    save("caravan", 360, 220, f'<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#f7a58a"/><stop offset=".75" stop-color="#ffd7a6"/></linearGradient></defs><path fill="url(#s)" d="M0 0h360v220H0z"/>'
+         f'<circle fill="{CREAM}" fill-opacity=".35" cx="262" cy="72" r="48"/><circle fill="{CREAM}" cx="262" cy="72" r="32"/><path fill="#e98d74" d="M0 150C70 116 150 160 230 144S330 128 360 134V220H0z"/>'
+         + palm(318, 182, 84, -8, 34) + palm(340, 186, 60, 6, 26) + f'<path fill="#d27a68" d="M0 182C90 160 200 192 360 172V220H0z"/><path fill="#b8655f" d="M0 206C120 190 240 214 360 200V220H0z"/>'
+         f'<g transform="translate(118 194) scale(1.250)">{camel(BLANKET + crate)}</g><g transform="translate(222 194) scale(1.250)">{walker("#0e6469")}</g>')
 
 
 def lanterns():
@@ -153,5 +186,5 @@ def skyline():
 
 
 if __name__ == "__main__":
-    for draw in (sebka, birds, battlements, step, privacy, journey, gates, lanterns, skyline):
+    for draw in (sebka, birds, battlements, step, privacy, journey, gates, stalls, lanterns, skyline):
         draw()

@@ -55,7 +55,7 @@ The first time:
    because the link skips those.
 2. Open the address above without being signed in. Go on only if it shows the release and the APK.
 3. In `site/index.html` **and** `site/en/index.html`, look for `DOWNLOADS`. Under "Install file from GitHub", delete the
-   line with `class="soon"` and take the link below it out of its comment. It then reads:
+   `<span class="soon">…</span>` and take the link below it out of its comment. It then reads:
 
    ```html
    <a class="button" href="https://github.com/KvRae/hisn-al-basar-website/releases/latest">Download the install file</a>
@@ -67,6 +67,12 @@ The first time:
 
 Later releases need no change here. The links to AppGallery and Google Play work the same way: put the
 address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK` once that store shows the app.
+
+Their logos wait for the same day. Google allows its badge only for what is on Google Play and with a link to it, and
+doesn't allow the Play icon alone. Huawei makes the AppGallery badge in AppGallery Connect ("Badge links") for a released app. When an app is
+out, download the official badge in Arabic and English into `site/assets/img/`, put it inside the link in place of the
+words, with the words as its `alt`, and leave its colours and shape as they are. The GitHub mark is there already: GitHub
+allows it as a link to a project.
 
 ### When the app changes
 
