@@ -42,12 +42,16 @@
   footer .dot { animation-name: dot; }
 
   /* Pictures and points come up and settle */
-  .three > div, .also li, .steps li, .get > div, .gates article, .facts > div, .plain li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+  .three > div, .also li, .get > div, .gates article, .facts > div, .plain li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
   .three > div { view-timeline: --card; animation-name: near; animation-range: entry 0% cover 30%; }
   .cover { animation: cover linear both; animation-timeline: --card; animation-range: cover 28% cover 48%; }
   .person { filter: blur(8px); animation: blur linear both; animation-timeline: --card; animation-range: cover 28% cover 46%; }
   .slash { stroke-dasharray: 1; animation: slash linear both; animation-timeline: --card; animation-range: cover 30% cover 46%; }
-  .steps li::before { transform-origin: bottom; animation: gate linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+  /* The road grows down to a line in the lower half of the window; each star lights up when the road gets there. */
+  .route li::after { animation: road linear both; animation-timeline: view(block 0% 35%); animation-range: entry-crossing 0% entry-crossing 100%; }
+  .route li::before { animation: stop linear both; animation-timeline: view(block 0% 32%); animation-range: entry 0% entry 100%; }
+  .route img { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+  .route div { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% cover 32%; }
 
   /* Pictures come out of the wall, and the lanterns swing a little */
   .picture, .aside { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
@@ -148,7 +152,8 @@
 @keyframes cover { from { transform: translateY(-224px); } }
 @keyframes blur { from { filter: blur(0); } }
 @keyframes slash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes gate { from { transform: scaleY(0); } }
+@keyframes road { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes stop { from { opacity: .25; transform: scale(.55) rotate(-45deg); } }
 @keyframes tiles { from { background-position: 50% -140px; } to { background-position: 50% 140px; } }
 @keyframes write { from { color: transparent; background-image: linear-gradient(var(--verse-ink), var(--verse-ink)); background-size: 0% 100%; } 99% { color: transparent; background-image: linear-gradient(var(--verse-ink), var(--verse-ink)); background-size: 100% 100%; } to { color: var(--verse-ink); background-image: none; } }
 @keyframes leave { to { opacity: 0; transform: translateY(-5vh); visibility: hidden; } }
