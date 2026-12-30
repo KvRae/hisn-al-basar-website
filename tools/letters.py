@@ -9,7 +9,7 @@ Every title keeps its words as real text for screen readers and search engines, 
 script replaces the drawing behind it, so after changing the words, run it again. tools/check.py notices when
 somebody forgot.
 
-  Amiri: https://github.com/aliftype/amiri, for Arabic
+  Amiri: https://github.com/aliftype/amiri, for Arabic, the logo and the name at the top of every page
   Aref Ruqaa: https://github.com/aliftype/aref-ruqaa, for English. Both SIL Open Font License 1.1
 """
 import html
@@ -30,6 +30,7 @@ from letters_shapes import GATE, WALLS
 
 SITE = Path(__file__).resolve().parent.parent / "site"
 SMALLEST_DOT, LARGEST_DOT = 0.001, 0.035  # of a square em
+BRAND = re.compile(r'<a class="brand".*?</a>', re.S)
 SAID = re.compile(r'(<span class="said">([^<]+)</span>)(?:<svg class="word".*?</svg>\s*)*', re.S)
 
 
@@ -157,10 +158,13 @@ def name(hand):
 
 def main():
     arabic, latin = Hand(sys.argv[1], 1.0, True), Hand(sys.argv[2], 1.12, False)
+    logo = Hand(sys.argv[1], 1.2, False)
     for file in sorted(SITE.rglob("*.html")):
         old = file.read_text(encoding="utf-8")
         draw = lambda m: m[1] + title(html.unescape(m[2]), arabic if re.search("[\u0600-\u06ff]", m[2]) else latin)
         new = SAID.sub(draw, old)
+        # The name at the top is written like the logo, in both languages.
+        new = BRAND.sub(lambda m: SAID.sub(lambda n: n[1] + title(html.unescape(n[2]), arabic if re.search("[\u0600-\u06ff]", n[2]) else logo), m[0]), new)
         new = re.sub(r'<svg class="name".*?</svg>', lambda m: name(arabic), new, flags=re.S)
         if new != old:
             file.write_text(new, encoding="utf-8")
