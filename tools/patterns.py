@@ -160,5 +160,5 @@ def skyline():
 
 
 if __name__ == "__main__":
-    for draw in (sebka, birds, battlements, step, privacy, journey, gates, stalls, lanterns, skyline):
+    for draw in (sebka, birds, battlements, step, privacy, journey, gates, lanterns, skyline):
         draw()
