@@ -68,6 +68,17 @@
   .who blockquote { view-timeline: --verse; }
   .who .written { --verse-ink: var(--dawn); animation: write linear both; animation-timeline: --verse; animation-range: entry 60% cover 42%; }
 
+  /* It starts with one look: one step after another goes down */
+  .descent blockquote { view-timeline: --verse; }
+  .descent .written { --verse-ink: #fff3dc; animation: write linear both; animation-timeline: --verse; animation-range: entry 60% cover 42%; }
+  .stairs { view-timeline: --stairs; }
+  .stairs li { animation: descend linear both; animation-timeline: --stairs; }
+  .stairs li:nth-child(1) { animation-range: entry 5% entry 40%; }
+  .stairs li:nth-child(2) { animation-range: entry 35% entry 65%; }
+  .stairs li:nth-child(3) { animation-range: entry 60% entry 90%; }
+  .stairs li:nth-child(4) { animation-range: entry 85% cover 52%; }
+  .kept li { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+
   /* A verse appears line after line, from the right */
   .verse blockquote { view-timeline: --verse; }
   .written { padding-block: 1.15em; color: transparent; background: linear-gradient(to left, currentColor, currentColor) no-repeat 100% 0 / 0% 100%; -webkit-background-clip: text; background-clip: text; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
@@ -130,6 +141,7 @@
 @keyframes shutter { from { transform: scaleX(1); } 12% { transform: scaleX(1); } to { transform: scaleX(0); } }
 @keyframes settle { from { transform: scale(1.22); } }
 @keyframes kindle { from { opacity: 0; } }
+@keyframes descend { from { opacity: 0; transform: translateY(-3.5rem); } }
 @keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 @keyframes near { from { opacity: 0; transform: translateY(4rem) scale(.86); } }
 @keyframes swing { 0% { transform: rotate(-5deg); } 35% { transform: rotate(4deg); } 65% { transform: rotate(-3deg); } to { transform: rotate(2deg); } }

@@ -18,6 +18,7 @@ site/                    What goes online, exactly as it is here
 tools/desert.py          Draws the day in the desert behind the gate; motion.css moves it
 tools/patterns.py        Draws the tiles, battlements and pictures of the sections
 tools/windows.py         Draws the windows of "Who is it for?": the people, the frame, the shutters
+tools/stairs.py          Draws the door and the heart on the stairs of "It starts with one look"
 tools/letters.py         Draws the calligraphy: titles, logo, the name in the header
 tools/check.py           Checks links, languages and the rules above
 .github/workflows/       Checks every change, and puts main online

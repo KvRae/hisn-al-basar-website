@@ -397,3 +397,35 @@ footer .wrap::after { content: ""; position: absolute; inset: auto 0 0; height: 
 }
 .who { overflow-x: clip; }
 @media print { .window { display: none; } .who { background: none; color: #000; } .who :is(h3, p, blockquote, cite) { color: #000 !important; } }
+
+/* It starts with one look: stairs that lead from the light down into the dark. Pictures from tools/stairs.py. */
+.descent blockquote { margin: 1.75rem 0 0; font: 400 clamp(1.45rem, 1.1rem + 1.3vw, 2.1rem)/2.3 "Amiri Quran", serif; color: #fff3dc; text-wrap: balance; }
+[dir=ltr] .descent blockquote { text-align: left; }
+.descent cite { display: block; font-style: normal; font-size: .9375rem; color: var(--dawn); }
+.descent .meaning { color: #fff; margin-top: .25rem; }
+.stairs { list-style: none; padding: 0; margin-top: clamp(1.5rem, 4vw, 3rem); display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; }
+.stairs li { --down: 0; --stone: #7a3b4a; }
+.stairs li:nth-child(2) { --down: 1; --stone: #5b2b3a; }
+.stairs li:nth-child(3) { --down: 2; --stone: #3f1f2c; }
+.stairs li:nth-child(4) { --down: 3; --stone: #26121c; }
+.stairs img { display: block; width: min(100%, 12.5rem); height: auto; margin-inline: auto; }
+.stairs div { min-height: calc(25rem - var(--down) * 5.25rem); padding: 1.25rem; background: var(--stone); border-top: 5px solid rgb(255 243 220 / .14); }
+.stairs li:first-child div { border-color: var(--dawn); }
+.stairs strong { display: block; color: #fff; font-size: 1.1875rem; line-height: 1.5; }
+.stairs span { display: block; margin-top: .35rem; color: #e3cfc6; }
+.stop { max-width: 44rem; margin: 0 auto; padding-top: 2rem; text-align: center; font-size: 1.1875rem; font-weight: 600; color: var(--dawn); text-wrap: balance; }
+.descent h3 { margin-top: clamp(3rem, 7vw, 5rem); text-align: center; font-size: clamp(1.4rem, 1.2rem + .9vw, 1.9rem); }
+.kept { list-style: none; padding: 0; margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
+.kept li { padding: 3.25rem 1.5rem 1.75rem; text-align: center; background: var(--deep-light); border-radius: 50% 50% 20px 20px / 5.5rem 5.5rem 20px 20px; border-top: 2px solid var(--dawn); }
+.kept h4 { margin: 0; font-size: 1.1875rem; color: #fff; }
+.kept blockquote, [dir=ltr] .kept blockquote { margin-top: .75rem; font-size: 1.45rem; text-align: center; }
+.kept p { margin-top: .75rem; color: var(--on-deep); }
+.kept cite { margin-top: .35rem; }
+@media (max-width: 52rem) {
+  .stairs { grid-template-columns: 1fr; }
+  .stairs li { margin-inline-start: calc(var(--down) * 9%); }
+  .stairs div { min-height: 0; padding: 1.1rem 1.25rem 1.5rem; }
+  .stairs li:first-child img { width: 10rem; margin-inline: 0 auto; }
+  .stairs li:last-child { display: flex; flex-direction: column-reverse; }
+  .stairs li:last-child img { width: 9rem; }
+}
