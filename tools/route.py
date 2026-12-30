@@ -97,10 +97,10 @@ def cover():
 def road():
     """One stop to the next. Stretched to the height of the step, so its lines keep their width."""
     way = "M50 0C50 14 84 18 84 32S50 46 50 50S16 54 16 68S50 86 50 100"
-    line = '<path fill="none" vector-effect="non-scaling-stroke" stroke="{}" stroke-width="{}" {} d="' + way + '"/>'
+    line = '<path fill="none" stroke="{}" stroke-width="{}" {} d="' + way + '"/>'
     body = line.format(DAWN, 22, 'opacity=".45"') + line.format("#d9653a", 2.5, 'stroke-dasharray="2 11" stroke-linecap="round"')
     (IMG / "route-road.svg").write_text(
-        f'<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 100 100">{body}</svg>\n', "utf-8")
+        f'<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 100 100"><style>path{{vector-effect:non-scaling-stroke}}</style>{body}</svg>\n', "utf-8")
     save("route-star", 80, 80, f'<path fill="{DEEP}" d="{star(39, 40, 40)}"/><path fill="none" stroke="{DAWN}" stroke-width="2" d="{star(33, 40, 40)}"/>')
 
 
