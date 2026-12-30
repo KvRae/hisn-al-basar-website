@@ -18,6 +18,12 @@ jobs:
         with:
           persist-credentials: false
 
+      # Changes only this copy. Fails if GitHub can't be asked, and then the site that is online stays.
+      - name: Show the download button if there is a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/release.py
+
       - name: Links, languages and privacy rules
         run: python3 tools/check.py
 

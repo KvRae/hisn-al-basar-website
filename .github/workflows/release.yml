@@ -1,0 +1,19 @@
+name: Release
+
+# The site goes online only from main, but a release runs on its tag. So this starts the usual deployment.
+on:
+  release:
+    types: [published, unpublished, deleted]
+
+permissions:
+  actions: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Deploy the site with the right download button
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

@@ -67,6 +67,7 @@
   <li><a href="#permissions">Every permission, one by one</a></li>
   <li><a href="#direct">The strong lock in the direct version</a></li>
   <li><a href="#restart">Coming back by itself in the direct version</a></li>
+  <li><a href="#update">Updates in the direct version</a></li>
   <li><a href="#others">Others who may learn something</a></li>
   <li><a href="#website">This website</a></li>
   <li><a href="#children">Children</a></li>
@@ -78,7 +79,7 @@
 <ul>
   <li>Hisn Al-Basar checks your screen on your phone. It sends nothing about you to us or anybody else, and we have no server that could receive it.</li>
   <li>There is no account, no advertising, no analytics and no tracking.</li>
-  <li>The only thing Hisn Al-Basar uses the internet for is looking up site names while site blocking is on, and it asks your own network, as your phone does without Hisn Al-Basar.</li>
+  <li>Hisn Al-Basar uses the internet for looking up site names while site blocking is on, and it asks your own network, as your phone does without Hisn Al-Basar. Only the direct version <a href="#update">also asks GitHub for a new version</a>. It is used for nothing else.</li>
   <li>Deleting the app deletes everything it stored.</li>
 </ul>
 <h2 id="who">What this policy covers</h2>
@@ -121,7 +122,7 @@
 <dl class="facts">
   <div><dt>Accessibility service <code dir="ltr">BIND_ACCESSIBILITY_SERVICE</code></dt><dd>See above. You turn it on yourself in Android’s settings. Only the direct version can turn it back on after a banking break, and only <a href="#restart">if you allow that</a>.</dd></div>
   <div><dt>VPN <code dir="ltr">BIND_VPN_SERVICE</code></dt><dd>Site blocking and the banking break. Android asks you first.</dd></div>
-  <div><dt>Internet <code dir="ltr">INTERNET</code></dt><dd>Looking up site names while site blocking is on. Hisn Al-Basar uses it for nothing else.</dd></div>
+  <div><dt>Internet <code dir="ltr">INTERNET</code></dt><dd>Looking up site names while site blocking is on, and in the direct version also <a href="#update">updates</a>. Hisn Al-Basar uses it for nothing else.</dd></div>
   <div><dt>Network state <code dir="ltr">ACCESS_NETWORK_STATE</code></dt><dd>Finding the network’s own DNS servers, and noticing a Private DNS server.</dd></div>
   <div><dt>Notifications <code dir="ltr">POST_NOTIFICATIONS</code></dt><dd>Warnings that protection has stopped, reminders during a break, and the notices Android requires while site blocking or screen capture runs. Android 13 and newer asks you first. They are made on the phone; there are no push messages.</dd></div>
   <div><dt>Run at start <code dir="ltr">RECEIVE_BOOT_COMPLETED</code></dt><dd>Bringing protection and its warnings back after a restart.</dd></div>
@@ -132,6 +133,7 @@
   <div><dt>Internal signal <code dir="ltr">DYNAMIC_<wbr>RECEIVER_<wbr>NOT_<wbr>EXPORTED_<wbr>PERMISSION</code></dt><dd>Added by an Android library to protect the app from signals of other apps. It gives access to nothing.</dd></div>
   <div><dt>Device admin, direct version only <code dir="ltr">BIND_DEVICE_ADMIN</code></dt><dd>The optional <a href="#direct">strong lock</a>. The store version doesn’t contain it.</dd></div>
   <div><dt>Change protected settings, direct version only <code dir="ltr">WRITE_<wbr>SECURE_<wbr>SETTINGS</code></dt><dd>Optional: <a href="#restart">turning screen checking back on</a> after a banking break. You can only give it from a computer. The store version on Google Play and Huawei AppGallery doesn’t contain it.</dd></div>
+  <div><dt>Install apps, direct version only <code dir="ltr">REQUEST_<wbr>INSTALL_<wbr>PACKAGES</code></dt><dd>Handing <a href="#update">a new version of Hisn Al-Basar</a> to Android, which asks you before it installs it. The store version doesn’t contain it.</dd></div>
 </dl><p>Hisn Al-Basar doesn’t ask for your contacts, location, camera, microphone, calls, messages or files.</p>
 <h2 id="direct">The strong lock in the direct version</h2>
 <p>Only the direct version has this lock. It is off unless you turn it on, and Hisn Al-Basar explains it before Android asks. The store version doesn’t contain it.</p>
@@ -144,10 +146,15 @@
 <p><strong>What it is used for.</strong> The permission would allow changing many protected settings of the phone. Hisn Al-Basar only changes the one that says which accessibility services are on, together with its main switch. It does so when the break is over, even while the phone is locked, or when you tap its button to turn screen checking back on. If its service doesn’t start, it takes its own entry out again and tells you.</p>
 <p><strong>What it sees.</strong> That setting is a list with the names of all accessibility services that are on, including those of other apps. Hisn Al-Basar reads it at that moment to add its own name, and leaves the others as they are. The list is neither stored nor sent.</p>
 <p><strong>How you take it back.</strong> Run this command from a computer: <code dir="ltr">adb shell pm revoke com.kvrae.hisn android.permission.WRITE_<wbr>SECURE_<wbr>SETTINGS</code>. Uninstalling Hisn Al-Basar takes it back too.</p>
+<h2 id="update">Updates in the direct version</h2>
+<p>No store updates the direct version, so it looks for new versions itself. When you open Hisn Al-Basar, it asks GitHub for the newest version, at most once a day. If there is a new one, it offers it to you, and downloads it only if you tap “Update”. Then Android asks you before it is installed.</p>
+<p><strong>What GitHub learns.</strong> It sees your IP address and the time, as with anybody who opens a page there, and that Hisn Al-Basar is asking. We don’t send it the version you have, your kind of phone, your settings or anything about you. GitHub describes what it does in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>.</p>
+<p><strong>What is stored.</strong> The time of the last look, your choice, and the install file you downloaded, until the next look after the update deletes it. All of it stays on your phone.</p>
+<p><strong>How you stop it.</strong> On the page “About us” in Hisn Al-Basar, while protection is off. You can then still look yourself whenever you like. The store version contains none of this and never contacts GitHub.</p>
 <h2 id="others">Others who may learn something</h2>
 <p>We share nothing, because we receive nothing. But some things happen outside Hisn Al-Basar:</p><ul>
   <li><strong>The store.</strong> If you install Hisn Al-Basar from a store, the store knows that you did, under its own privacy policy. A store may show us totals, such as the number of installs, and crash reports it collected itself.</li>
-  <li><strong>GitHub.</strong> If you download the direct version, GitHub sees that download, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>. The app doesn’t contact GitHub.</li>
+  <li><strong>GitHub.</strong> If you download the direct version, GitHub sees that download, as described in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">its privacy statement</a>. The direct version also contacts it <a href="#update">to look for a new version</a>. The store version never does.</li>
   <li><strong>Your network.</strong> It sees the names of the sites that are looked up, with or without Hisn Al-Basar.</li>
   <li><strong>Your phone’s maker and Android</strong> may collect their own information about apps on the phone, according to your settings there.</li>
 </ul>
