@@ -4,6 +4,7 @@
 Usage: patterns.py     (writes into site/assets/img; site.css places them)
 """
 import math
+import re
 from pathlib import Path
 
 from desert import BLANKET, CLOTH, CREAM, DARK, camel, palm, walker
@@ -163,6 +164,24 @@ def stalls():
          f'<g transform="translate(118 194) scale(1.250)">{camel(BLANKET + crate)}</g><g transform="translate(222 194) scale(1.250)">{walker("#0e6469")}</g>')
 
 
+def signs():
+    """The logo of each shop on a star that hangs from its stall. The logos in tools/logos stay as their owners drew them."""
+    for name, width, height, size in (("google-play", 28.99, 31.99, 47), ("appgallery", 36, 36, 45), ("github", 98, 96, 50)):
+        logo = (Path(__file__).parent / f"logos/{name}.svg").read_text("utf-8")
+        logo = re.sub(r"^.*?<svg[^>]*>|</svg>\s*$", "", logo, flags=re.S)
+        if name == "github":
+            # GitHub has two marks, a white one and this black one for light grounds.
+            logo = logo.replace('"white"', '"black"', 1)
+        k = size / height
+        x, y = 60 + (3 if name == "google-play" else 0) - width * k / 2, 82 - size / 2
+        links = "".join(f'<ellipse cx="{c}" cy="{4 + 8 * i}" rx="{2.6 if i % 2 else 1.2}" ry="4.6"/>' for c in (39, 81) for i in range(5))
+        save(f"sign-{name}", 120, 140,
+             f'<defs><radialGradient id="g"><stop offset=".55" stop-color="#ffd48f" stop-opacity=".55"/><stop offset="1" stop-color="{CLOTH}" stop-opacity="0"/></radialGradient></defs>'
+             f'<circle fill="url(#g)" cx="60" cy="82" r="58"/><g fill="none" stroke="{CLOTH}" stroke-width="1.5">{links}</g>'
+             f'<path fill="{CLOTH}" d="{star(53, 60, 82)}"/><path fill="{DARK}" d="{star(49.5, 60, 82)}"/><path fill="{CREAM}" d="{star(47, 60, 82)}"/>'
+             f'<g transform="translate({x:.2f} {y:.2f}) scale({k:.4f})">{logo}</g>')
+
+
 def lanterns():
     def lamp(x, drop, k):
         return (f'<path stroke="{CLOTH}" stroke-width="1.500" d="M{x} 0V{drop}"/><circle fill="url(#g)" cx="{x}" cy="{drop + 46 * k:.0f}" r="{84 * k:.0f}"/><g transform="translate({x} {drop}) scale({k})">'
@@ -186,5 +205,5 @@ def skyline():
 
 
 if __name__ == "__main__":
-    for draw in (sebka, birds, battlements, step, privacy, journey, gates, stalls, lanterns, skyline):
+    for draw in (sebka, birds, battlements, step, privacy, journey, gates, stalls, signs, lanterns, skyline):
         draw()

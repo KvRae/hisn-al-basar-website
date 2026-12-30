@@ -51,6 +51,9 @@
 
   /* Pictures come out of the wall, and the lanterns swing a little */
   .picture, .aside { animation: near linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; }
+  .get h3 img { animation: sway 3.2s ease-in-out infinite alternate; }
+  .get > div:nth-child(2) h3 img { animation-duration: 3.9s; }
+  .get > div:nth-child(3) h3 img { animation-duration: 3.5s; }
   .lanterns { transform-origin: 50% 0; animation-name: swing; animation-range: cover 0% cover 100%; }
 
   /* The tiles move slower than the page */

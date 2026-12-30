@@ -161,9 +161,9 @@ td { color: var(--muted); width: 33%; }
 .get .soon, .get .button { margin-top: auto; }
 .get .soon { padding: .45rem 1.25rem; border: 1.5px solid var(--dawn); border-radius: 12px; color: var(--dawn); font-weight: 600; }
 
-/* The logos belong to their owners: shape and colours stay as they are. */
-.get h3 { display: flex; align-items: center; gap: .75rem; }
-.get h3 img { flex: none; width: auto; height: 2.5rem; }
+/* The sign of each shop hangs from its stall. The logos on them belong to their owners: shape and colours stay as they are. */
+.get h3 { display: flex; align-items: center; gap: .9rem; }
+.get h3 img { flex: none; width: 5.5rem; height: auto; margin-top: -1.35rem; margin-inline-start: -.4rem; transform-origin: 50% 0; }
 
 /* The two versions are two gates */
 .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 2.5rem; }

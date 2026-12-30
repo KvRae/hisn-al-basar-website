@@ -68,7 +68,7 @@ The first time:
 Later releases need no change here. The links to AppGallery and Google Play work the same way: put the
 address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK` once that store shows the app.
 
-The logos of Google Play, AppGallery and GitHub are on the cards already, at the owner's wish, above "Coming soon" and without a
+The logos of Google Play, AppGallery and GitHub are on the cards already, at the owner's wish, on signs that `tools/patterns.py` draws from `tools/logos/`, above "Coming soon" and without a
 link. Google's rules prefer its badge, and allow that only for an app that is on Google Play. So once the app is out,
 download the official badge in Arabic and English into `site/assets/img/` and put it inside the link in place of the words,
 with the words as its `alt`. Huawei makes its badge in AppGallery Connect ("Badge links"). Leave shapes and colours as they are.
