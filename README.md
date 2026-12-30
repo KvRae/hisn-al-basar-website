@@ -68,11 +68,11 @@ The first time:
 Later releases need no change here. The links to AppGallery and Google Play work the same way: put the
 address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK` once that store shows the app.
 
-Their logos wait for the same day. Google allows its badge only for what is on Google Play and with a link to it, and
-doesn't allow the Play icon alone. Huawei makes the AppGallery badge in AppGallery Connect ("Badge links") for a released app. When an app is
-out, download the official badge in Arabic and English into `site/assets/img/`, put it inside the link in place of the
-words, with the words as its `alt`, and leave its colours and shape as they are. The GitHub mark is there already: GitHub
-allows it as a link to a project.
+The logos of Google Play, AppGallery and GitHub are on the cards already, at the owner's wish, above "Coming soon" and without a
+link. Google's rules prefer its badge, and allow that only for an app that is on Google Play. So once the app is out,
+download the official badge in Arabic and English into `site/assets/img/` and put it inside the link in place of the words,
+with the words as its `alt`. Huawei makes its badge in AppGallery Connect ("Badge links"). Leave shapes and colours as they are.
+The GitHub card leads to the install file, never to the code.
 
 ### When the app changes
 
