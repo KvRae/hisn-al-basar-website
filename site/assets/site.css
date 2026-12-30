@@ -7,8 +7,9 @@
 :root {
   --deep: #0f2e33; --deep-light: #1c4a50; --on-deep: #d6e5e6; --dawn: #ffb48f;
 }
+/* "only": otherwise browsers with an automatic dark mode paint the light colours over, and letters vanish. */
 :root {
-    color-scheme: light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
+    color-scheme: only light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
     --link: #0e6469; --pale: #e3f0f0; --warm: #a2361a; --dot: #d9653a; --pattern: #8fb5b6; --sky: #f7a58a; --low: #ffd7a6; --verse: #10262a;
 }
 @media (prefers-color-scheme: light) {
@@ -23,7 +24,7 @@
     --link: #8ad3d6; --pale: #1c4a50; --warm: #ffb4a0; --dot: #ffb48f; --pattern: #2f5e64; --sky: #0f2e33; --low: #1c4a50; --verse: #fff3dc;
   }
   :root:has(.lamp :checked) {
-    color-scheme: light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
+    color-scheme: only light; --night: 0; --ground: #fff; --raised: #eef4f4; --ink: #10262a; --muted: #4a6165; --line: #d5dfe0;
     --link: #0e6469; --pale: #e3f0f0; --warm: #a2361a; --dot: #d9653a; --pattern: #8fb5b6; --sky: #f7a58a; --low: #ffd7a6; --verse: #10262a;
   }
 }
