@@ -47,26 +47,17 @@ Then open <http://localhost:8000/hisn-al-basar-website/>.
 
 The app's repository is private, so visitors can't open its releases. The install file of the direct version is
 therefore published as a release of **this** repository, which is public. The site links to
-<https://github.com/KvRae/hisn-al-basar-website/releases/latest>, which always leads to the newest one.
+<https://github.com/KvRae/hisn-al-basar-website/releases/latest/download/Hisn-Al-Basar.apk>, which always is the file of the newest release that isn't a draft or a "pre-release". So the file must always
+have that name.
 
-The first time:
+Nothing has to be changed here for a release. Until the first one, both home pages say that the app comes soon. Each
+deployment runs `tools/release.py`, which asks GitHub whether there is a release and puts the button on the pages, and
+`release.yml` starts a deployment whenever a release is published or taken away. `python3 tools/release.py --test` shows
+the pages with the button; undo it with `git restore site`.
 
-1. Publish the release, with the signed APK of the **direct** build. It must not be a draft or a "pre-release",
-   because the link skips those.
-2. Open the address above without being signed in. Go on only if it shows the release and the APK.
-3. In `site/index.html` **and** `site/en/index.html`, look for `DOWNLOADS`. Under "Install file from GitHub", delete the
-   `<span class="soon">…</span>` and take the link below it out of its comment. It then reads:
-
-   ```html
-   <a class="button" href="https://github.com/KvRae/hisn-al-basar-website/releases/latest">Download the install file</a>
-   ```
-
-4. Replace the paragraph above it with the one that is ready in the `DOWNLOADS` comment.
-5. At the top of both pages, the button says "When can I get it?" («متى يتوفر؟»). Change it to "Download" («تنزيل»).
-6. Run `python3 tools/check.py`. It fails if the two pages have different links.
-
-Later releases need no change here. The links to AppGallery and Google Play work the same way: put the
-address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK` once that store shows the app.
+For AppGallery and Google Play, look for `DOWNLOADS` in `site/index.html` **and** `site/en/index.html` once that store
+shows the app. Delete the `<span class="soon">…</span>` on its card, take the link below it out of its comment, and put the
+address in place of `APPGALLERY_LINK` or `GOOGLE_PLAY_LINK`. `python3 tools/check.py` fails if the two pages differ.
 
 The logos of Google Play, AppGallery and GitHub are on the cards already, at the owner's wish, on signs that `tools/patterns.py` draws from `tools/logos/`, above "Coming soon" and without a
 link. Google's rules prefer its badge, and allow that only for an app that is on Google Play. So once the app is out,
