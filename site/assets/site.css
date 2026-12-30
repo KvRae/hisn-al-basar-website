@@ -147,12 +147,11 @@ tr > :first-child { padding-inline-start: 0; }
 td { color: var(--muted); width: 33%; }
 @media (max-width: 40rem) { table { font-size: .9375rem; } th, td { padding-inline: .4rem; } }
 
-/* Where to get it. The logos belong to their owners: shape and colours stay as they are, with room around them. */
+/* Every shop is a stall in the market */
 .get { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 2rem; }
 .get > div { display: flex; flex-direction: column; align-items: start; overflow: hidden; border: 1px solid #55787c; border-radius: 24px; padding: 0 1.5rem 1.5rem; background: #153c42; transition: border-color .25s; }
 .get > div:hover { border-color: var(--dawn); }
-.shop { display: grid; place-items: center; align-self: stretch; height: 10rem; margin: 0 -1.5rem 1.35rem; background: var(--deep) url("img/zellij.svg"); border-bottom: 2px solid var(--dawn); }
-.shop img { width: auto; height: 5rem; }
+.get > div > img { display: block; width: calc(100% + 3rem); max-width: none; height: auto; margin: 0 -1.5rem 1.35rem; border-bottom: 2px solid var(--dawn); }
 .get h3 { font-size: 1.3125rem; }
 .get p { color: var(--on-deep); margin-top: .3rem; }
 .get ul { list-style: none; margin: 1rem 0 1.5rem; padding: 0; color: var(--on-deep); }
@@ -161,6 +160,10 @@ td { color: var(--muted); width: 33%; }
 .get li .icon { color: var(--dawn); }
 .get .soon, .get .button { margin-top: auto; }
 .get .soon { padding: .45rem 1.25rem; border: 1.5px solid var(--dawn); border-radius: 12px; color: var(--dawn); font-weight: 600; }
+
+/* The logos belong to their owners: shape and colours stay as they are. */
+.get h3 { display: flex; align-items: center; gap: .75rem; }
+.get h3 img { flex: none; width: auto; height: 2.5rem; }
 
 /* The two versions are two gates */
 .gates { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; margin-top: 2.5rem; }
