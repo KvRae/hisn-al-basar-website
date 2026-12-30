@@ -64,14 +64,6 @@ def lobed(middle, low, width, height, lobes=7):
     return f"M{middle - r:.1f} {low}V{spring:.1f}{arcs}V{low}Z"
 
 
-def step():
-    save("arch-step", 240, 150,
-         f'<path fill="{LIGHT}" d="M8 150V20A12 12 0 0 1 20 8H220A12 12 0 0 1 232 20V150Z"/>'
-         f'<path fill="none" stroke="{LINE}" stroke-width="1.5" d="M15 150V22A7 7 0 0 1 22 15H218A7 7 0 0 1 225 22V150Z{star(15, 40, 40)}{star(6, 40, 40)}{star(15, 200, 40)}{star(6, 200, 40)}"/>'
-         f'<path fill="{DEEP}" stroke="{CLOTH}" stroke-width="2.5" d="{lobed(120, 151, 124, 122)}"/>'
-         f'<path fill="{CLOTH}" d="M52 96h13v5h-3v50h-7v-50h-3zM175 96h13v5h-3v50h-7v-50h-3z"/>')
-
-
 def framed(name, scene):
     """A picture in a wall, seen through a lobed arch."""
     arch = lobed(180, 372, 268, 334, 9)
@@ -205,5 +197,5 @@ def skyline():
 
 
 if __name__ == "__main__":
-    for draw in (sebka, birds, battlements, step, privacy, journey, gates, stalls, signs, lanterns, skyline):
+    for draw in (sebka, birds, battlements, privacy, journey, gates, stalls, signs, lanterns, skyline):
         draw()
