@@ -60,7 +60,7 @@
   <li><a href="#restricted">Android says “Restricted setting”</a></li>
   <li><a href="#capture">Android 7 to 10: screen capture</a></li>
   <li><a href="#battery">Hisn Al-Basar stops by itself</a></li>
-  <li><a href="#sites">Site blocking doesn’t work</a></li>
+  <li><a href="#sites">A site isn’t closed</a></li>
   <li><a href="#bank">My bank app doesn’t open</a></li>
   <li><a href="#off">Turning Hisn Al-Basar off</a></li>
   <li><a href="#off-store">Uninstalling the store version</a></li>
@@ -90,23 +90,23 @@
   <li>“Start with your phone”: turn autostart on for Hisn Al-Basar.</li>
   <li>“Run without battery limits”: choose “No restrictions” for Hisn Al-Basar.</li>
 </ul><h3>Samsung</h3><p>Settings, Apps, Hisn Al-Basar, Battery, then “Unrestricted”.</p><h3>Others</h3><p>In the list that Hisn Al-Basar opens, show all apps, choose Hisn Al-Basar and don’t let Android optimise it. Some phones have a second setting for apps that start by themselves.</p><p>Cleaner apps and “clear all” buttons can stop Hisn Al-Basar too.</p>
-<h2 id="sites">Site blocking doesn’t work</h2>
+<h2 id="sites">A site isn’t closed</h2>
 <ul>
-  <li>Another VPN can’t run at the same time. If you start one, site blocking stops.</li>
-  <li>If a Private DNS server is entered in Android’s settings, set it to “Off” or “Automatic”. Otherwise it goes around the block.</li>
-  <li>A browser with a VPN of its own goes around the block as well.</li>
-  <li>If no site opens at all, check your internet connection first.</li>
+  <li>Protection must be on, and so must “Watch for warning labels” under “Inappropriate images”. Hisn Al-Basar recognises a site by the address on the screen.</li>
+  <li>If the site isn’t on the list, add it yourself on the page “Inappropriate sites”, for example <bdi>example.com</bdi>. You can do that while protection is on too.</li>
+  <li>The page can show for a moment before it is closed.</li>
+  <li>Some apps show pages without their address. Then only the screen check is left.</li>
 </ul>
 <h2 id="bank">My bank app doesn’t open</h2>
 <p>Some bank apps refuse to run while an accessibility service is on. On Hisn Al-Basar’s page “Banking and payments”, start a banking break: five minutes, twice in 24 hours. Only your bank app and Google services stay online. When you’re done, turn Hisn Al-Basar back on in Android’s settings; until then your other apps stay offline. The direct version from GitHub can also <a href="../privacy/#restart">come back by itself</a> if you allow it. The store version on Google Play and Huawei AppGallery can’t.</p>
 <p>If your bank app opens but you don’t want it to be checked, add it to “Apps never scanned”. You can do that while protection is off.</p>
 <h2 id="off">Turning Hisn Al-Basar off</h2>
 <p>In Hisn Al-Basar, tap “Turn protection off” on Home, and once more on the page that follows. Five prayers are shown first, which you read at your own pace. If you chose a waiting time, protection ends when that is over, and you can change your mind until then. The wait can be ended early, with five prayers or, if you chose that, with saying istighfar a hundred times.</p>
-<p>Site blocking stays on until you turn it off yourself, on the page “Inappropriate sites”. It is locked while protection is on, so turn protection off first.</p>
-<p>In the store version, and in the direct version without the strong lock, you can also turn Hisn Al-Basar off at any time in Android’s settings: the screen check under Accessibility, site blocking under VPN.</p>
+<p>Inappropriate sites are no longer closed either while protection is off.</p>
+<p>In the store version, and in the direct version without the strong lock, you can also turn Hisn Al-Basar off at any time in Android’s settings, under Accessibility.</p>
 <h2 id="off-store">Uninstalling the store version</h2>
 <p>Uninstall it like any other app: hold the icon and choose “Uninstall”, or use Settings, Apps, Hisn Al-Basar. You don’t have to turn anything off first. Hisn Al-Basar also has a page “Before you uninstall”, in the menu of its icon and under “Permissions”, with help for common problems. Uninstalling is one tap away there.</p>
-<p>Everything Hisn Al-Basar stored is deleted with it, and its VPN connection ends.</p>
+<p>Everything Hisn Al-Basar stored is deleted with it.</p>
 <h2 id="off-direct">Uninstalling the direct version</h2>
 <p>If you never turned on the strong lock, it works exactly like the store version. If the lock is on, Android refuses to uninstall Hisn Al-Basar, even while protection is off. While protection is on, Hisn Al-Basar also goes back from Android’s pages about it. This is how you end the lock:</p><ol>
   <li>Open Hisn Al-Basar and tap “Turn protection off” on Home. The page that Hisn Al-Basar shows after going back from one of Android’s pages has the same button.</li>
@@ -119,7 +119,7 @@
 <h2 id="switch">Changing between the versions</h2>
 <p>Both versions are the same app for Android, so only one can be installed at a time. If Android refuses to install one over the other, uninstall the first. Your settings are deleted then, and you set Hisn Al-Basar up again.</p>
 <h2 id="update">Updating the direct version</h2>
-<p>When you open Hisn Al-Basar, it looks for a new version at most once a day and offers it to you. Tap “Update”, then agree when Android asks. The first time, Android may want you to allow Hisn Al-Basar to install apps. Your settings stay as they are, and protection comes back by itself. You can also look at any time on the page “About us”, or download the newest version from this website and install it over the old one. The store version is updated by the store.</p>
+<p>Hisn Al-Basar has no internet permission, so it can’t look for new versions itself. Now and then, open the page “About us” and tap “Look for a new version”. Your browser then shows the newest version. Download it and install it over the old one. Your settings stay as they are. The store version is updated by the store.</p>
 <h2 id="more">Something else?</h2>
 <p>Write to us on the <a href="https://github.com/KvRae/hisn-al-basar-website/issues">issues page</a>. Everything there is public, so leave out anything personal, and don’t attach private or inappropriate screenshots.</p>
 </div>
