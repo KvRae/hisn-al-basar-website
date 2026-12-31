@@ -187,6 +187,9 @@ td { color: var(--muted); width: 33%; }
 .read li + li { margin-top: .45rem; }
 .read ::marker { color: var(--link); font-weight: 600; }
 .read .facts { margin-top: 1.25rem; }
+.guide { display: block; width: min(100%, 22.5rem); height: auto; margin: 1.5rem auto 0; border-radius: 16px; background: #0f2e33; }
+.guide + details { margin-top: 1.25rem; }
+.read summary { cursor: pointer; padding-block: .6rem; color: var(--link); font-weight: 600; }
 .note { background: var(--pale); border-radius: 16px; padding: 1.1rem 1.35rem; margin-top: 1.5rem; }
 .note p:first-child { margin-top: 0; }
 .toc { columns: 2; column-gap: 2.5rem; list-style: none; padding: 0 !important; }
