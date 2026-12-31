@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Hisn Al-Basar: a calmer, cleaner phone</title>
-  <meta name="description" content="An Android app that covers inappropriate images, blurs pictures of people and blocks inappropriate sites. Everything runs on your phone, and nothing is sent.">
+  <meta name="description" content="An Android app that covers inappropriate images, blurs pictures of people and closes inappropriate sites. Everything runs on your phone, and nothing is sent.">
   <meta name="theme-color" content="#0f2e33">
   <link rel="canonical" href="https://kvrae.tech/hisn-al-basar-website/en/">
   <link rel="alternate" hreflang="ar" href="https://kvrae.tech/hisn-al-basar-website/">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hisn Al-Basar">
   <meta property="og:title" content="Hisn Al-Basar: a calmer, cleaner phone">
-  <meta property="og:description" content="An Android app that covers inappropriate images, blurs pictures of people and blocks inappropriate sites. Everything runs on your phone, and nothing is sent.">
+  <meta property="og:description" content="An Android app that covers inappropriate images, blurs pictures of people and closes inappropriate sites. Everything runs on your phone, and nothing is sent.">
   <meta property="og:url" content="https://kvrae.tech/hisn-al-basar-website/en/">
   <meta property="og:locale" content="en">
   <meta property="og:image" content="https://kvrae.tech/hisn-al-basar-website/assets/img/share-en.png">
@@ -122,8 +122,8 @@
       </div>
       <div>
         <svg viewBox="0 0 300 220" aria-hidden="true"><path fill="#0f2e33" d="M0 0h300v220H0z"/><rect x="78" y="22" width="144" height="230" rx="18" fill="#0b2226"/><rect x="85" y="29" width="130" height="223" rx="12" fill="#fff"/><rect x="93" y="40" width="114" height="18" rx="9" fill="#eef4f4"/><rect x="112" y="46" width="60" height="6" rx="3" fill="#d5dfe0"/><circle cx="102" cy="49" r="3" fill="#4a6165"/><g fill="none" stroke="#0e6469" stroke-width="3" stroke-linecap="round"><circle cx="150" cy="112" r="24"/><path d="M126 112h48M150 88c14 15.500 14 32.500 0 48M150 88c-14 15.500-14 32.500 0 48"/></g><path stroke="#fff" stroke-width="11" d="M128 134l44-44"/><path class="slash" pathLength="1" stroke="#a2361a" stroke-width="4" stroke-linecap="round" d="M126 136l48-48"/><rect x="112" y="158" width="76" height="6" rx="3" fill="#d5dfe0"/><rect x="126" y="171" width="48" height="6" rx="3" fill="#d5dfe0"/></svg>
-        <h3>Blocks inappropriate sites</h3>
-        <p>In every app and browser, with a list kept on the phone. It also turns on safe search on Google and Bing, and Restricted Mode on YouTube.</p>
+        <h3>Closes inappropriate sites</h3>
+        <p>When one opens in a browser, Hisn Al-Basar covers the screen and leaves the page. The list is kept on the phone, and you can add sites of your own.</p>
       </div>
     </div>
     <ul class="also">
@@ -286,11 +286,11 @@
 <dl class="facts">
   <div><dt>Pictures of the screen</dt><dd>Only in the phone’s memory, never in a file, never sent. Each is dropped after its check. On Android 7 to 10, the newest one waits there for the next check while Hisn Al-Basar is checking the open app.</dd></div>
   <div><dt>Words on the screen</dt><dd>Read to spot warning labels, then forgotten. The agreement at the first start names this, and you can turn it off. Passwords and the field you are typing in are not read.</dd></div>
-  <div><dt>Site names</dt><dd>Checked on the phone. Those that aren’t blocked are looked up by your own network, as they are without Hisn Al-Basar.</dd></div>
+  <div><dt>Site addresses</dt><dd>Read from the screen, compared on the phone and forgotten at once.</dd></div>
   <div><dt>App names and results</dt><dd>The last 50 results, in memory. They disappear when Hisn Al-Basar restarts.</dd></div>
   <div><dt>Your settings</dt><dd>On this phone only, and left out of backups. They are deleted with the app.</dd></div>
 </dl>
-      <p class="lead">No account, no ads, no analytics, no server of ours. No access to your contacts, location, camera or microphone.</p>
+      <p class="lead">No internet permission, so it can’t send anything. No account, no ads, no analytics, no server of ours. No access to your contacts, location, camera or microphone.</p>
     </div>
   </div>
 </section>
@@ -308,7 +308,7 @@
   <li>It makes mistakes in both directions: it can miss something inappropriate, and it can block an ordinary picture. How well it finds inappropriate content has not been measured yet.</li>
   <li>A picture can be visible for a moment before it’s covered, and the blur can trail a little while you scroll.</li>
   <li>Screens can’t be checked if their app forbids screenshots.</li>
-  <li>A site that isn’t on the list opens, and then only the screen check is left. Site blocking doesn’t work beside another VPN, or with a Private DNS server you chose yourself.</li>
+  <li>A site that isn’t on the list opens, and then only the screen check is left. A page can show for a moment before it is closed, and apps that show pages without their address aren’t recognised.</li>
   <li>It has been tried on one phone so far (Redmi 13C with Android 15). Other phones may stop it to save battery.</li>
   <li>It isn’t a monitoring tool: it sends no reports to parents or anybody else.</li>
 </ul>
@@ -339,14 +339,14 @@
           <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l1 11H4zM8.500 9V7.500a3.500 3.500 0 0 1 7 0V9"/></svg>Where from</dt><dd>An install file from GitHub</dd></div>
           <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7,10.5h10a2,2 0,0 1,2 2v6a2,2 0,0 1,-2 2H7a2,2 0,0 1,-2 -2v-6a2,2 0,0 1,2 -2zM8,10.5V7.5a4,4 0,0 1,8 0v3"/></svg>Strong lock</dt><dd>Optional</dd></div>
           <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4H6v16h7M10 12h10M16.500 8.500L20 12l-3.500 3.500"/></svg>Uninstalling</dt><dd>After the strong lock is off, if you turned it on</dd></div>
-          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-5M17.500 3.500V7.500H13.500"/></svg>Updates</dt><dd>Offered in the app</dd></div>
+          <div><dt><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2-5M17.500 3.500V7.500H13.500"/></svg>Updates</dt><dd>From our download page</dd></div>
         </dl>
       </article>
     </div>
     <div class="both">
       <h3>In both versions</h3>
       <ul>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Screen check, blur and site blocking</li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Screen check, blur and closing sites</li>
         <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Prayers and waiting time</li>
       </ul>
     </div>
@@ -382,7 +382,7 @@
         <img src="../assets/img/caravan.svg" width="360" height="220" alt="" loading="lazy">
         <h3><img src="../assets/img/sign-github.svg" width="120" height="140" alt="" loading="lazy">Install file from GitHub</h3>
         <p>The direct version, with the optional strong lock.</p>
-        <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>The strong lock is optional</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>The app offers you updates</li></ul>
+        <ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>The strong lock is optional</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>A button in the app opens the newest version</li></ul>
         <!-- UNTIL RELEASE --><span class="soon">Coming soon</span><!-- FROM RELEASE: <a class="button" href="https://github.com/KvRae/hisn-al-basar-website/releases/latest/download/Hisn-Al-Basar.apk">Download the install file</a> -->
       </div>
     </div>

@@ -1,7 +1,7 @@
 # Hisn Al-Basar website
 
 The website of Hisn Al-Basar (حصن البصر), an Android app that covers inappropriate images, blurs pictures of people and
-blocks inappropriate sites. It has the home page, the privacy policy, help, and credits, in Arabic and English.
+closes inappropriate sites. It has the home page, the privacy policy, help, and credits, in Arabic and English.
 
 It is plain HTML and CSS: no framework, no build step, no scripts, no cookies, and nothing from other sites.
 All the movement is CSS that follows the scrolling, in `site/assets/motion.css`. Browsers without it, and people who
